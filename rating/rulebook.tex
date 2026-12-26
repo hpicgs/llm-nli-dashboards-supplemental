@@ -1,0 +1,88 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[ngerman]{babel}
+\usepackage[a4paper,hmargin=2.1cm,vmargin=1.1cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{csquotes}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlist{itemsep=0.15em,topsep=0.1em,parsep=0pt,leftmargin=1.4em}
+\pagestyle{empty}
+
+\newcommand{\group}[1]{\vspace{0.4em}\textbf{#1}}
+
+\begin{document}
+
+{\Large\bfseries Regelbuch: Worauf beim Bewerten zu achten ist}
+
+\textit{Entwurf vom 18. Dezember 2026. Die Hinweise stammen aus den Testläufen, aus der Durchsicht der ersten Items und aus der Kalibrierungsrunde.}
+
+Die Hinweise nennen Probleme, die bei diesen Items häufiger vorkommen. Sie sind keine Vorschrift: Bewerten Sie jedes Item für sich und nach eigenem Urteil. Eine Frage darf aufwendig sein. Wenn Sie eine Antwort nicht mit vertretbarem Aufwand prüfen können, wählen Sie \enquote{nicht sicher}. Zum Prüfen ist die Datentabelle zu jedem Diagramm gedacht. Wenn Sie bei \enquote{Beantwortbar} oder \enquote{Korrektheit} \enquote{Nein}, \enquote{Mehr als eine} oder \enquote{Nicht sicher} wählen, freuen wir uns über einen kurzen Kommentar zum Grund. Ein Satz genügt.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{3.6cm}X@{}}
+\toprule
+Frage & Antwort & Wortlaut \\
+\midrule
+Relevanz & 1 bis 4 & Wie gut prüft diese Frage, ob jemand die angegebenen Aufgaben so mit den Diagrammen lösen kann, wie es der Kompositionstyp vorgibt? \\
+Klarheit & 1 bis 4 & Wie klar sind die Frage und die Antwortoptionen? \\
+Beantwortbar & ja, nein, nicht sicher & Ist eine der Optionen eine richtige Antwort auf die Frage? \\
+Korrektheit & ja, nein, mehr als eine, nicht sicher & Ist die als richtig markierte Antwort tatsächlich die richtige? \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\enquote{Klarheit} betrifft nur die Formulierung: Eine Frage, die man versteht, ist klar, auch wenn die Antwort viel Arbeit macht. \enquote{Beantwortbar} betrifft alle vier Optionen, ohne Blick auf die Markierung, \enquote{Korrektheit} nur die markierte Option. Ein Wert ist richtig, wenn ihn das Diagramm beim Überfahren mit der Maus so anzeigt.
+
+\group{Alle Items}
+\begin{itemize}
+\item Hängt die Antwort an zwei Werten, die beim Überfahren mit der Maus gleich angezeigt werden, gibt es keine eindeutige Antwort.
+\item Liegt ein Schwellenwert genau auf einem Wert der Daten, entscheidet ein einzelnes Wort über die Antwort (\enquote{über} ist nicht \enquote{mindestens}). Solche Antworten prüft man leicht falsch.
+\item Was eine Reihe zeigt, steht manchmal nur im Infotext des Diagramms. Die Frage kann die Reihe dann falsch benennen.
+\end{itemize}
+
+\group{Items mit zwei Diagrammen}
+\begin{itemize}
+\item Zwei Werte, die Verschiedenes messen, lassen sich nicht sinnvoll verrechnen oder vergleichen, auch nicht bei gleicher Einheit (z.\,B. Schuldenstand am Monatsende minus Steuereinnahmen eines Monats, beides in Euro; oder die Einnahmen eines Monats gegen die Einnahmen eines Quartals).
+\item Hat ein Diagramm Monatswerte und das andere Quartalswerte, ist nicht eindeutig, welcher Monat zu welchem Quartal gehört, außer die Frage sagt es.
+\end{itemize}
+
+\group{Comparative}
+\begin{itemize}
+\item Ein Comparative-Item fragt nach einem einzigen Ergebnis aus beiden Diagrammen. Zwei getrennte Fragen mit zwei Antworten passen nicht zu diesem Typ, eine Kette von einem Diagramm zum anderen auch nicht.
+\item \enquote{Wie viele Monate liegen zwischen \ldots} hat keine eindeutige Antwort: Man kann den ersten und den letzten Monat mitzählen oder nicht.
+\end{itemize}
+
+\group{Sequential}
+\begin{itemize}
+\item Ändert das Ergebnis des ersten Schritts nichts an der Antwort, braucht das Item nur ein Diagramm (z.\,B. wenn dieselbe Option für jedes mögliche Ergebnis des ersten Schritts richtig wäre).
+\item Nennt die Frage das Ergebnis des ersten Schritts schon selbst, braucht das Item das erste Diagramm nicht.
+\item Fragt die Frage das Ergebnis des ersten Schritts zusätzlich ab, verlangt sie zwei Antworten statt einer.
+\item Hat der erste Schritt zwei gleich gute Ergebnisse, gibt es keine eindeutige Antwort (z.\,B. zwei Monate mit demselben Höchstwert).
+\end{itemize}
+
+\group{Aufgaben}
+\begin{itemize}
+\item Compute Derived Value: Sagt die Frage nicht, wie das Ergebnis zu runden ist, kann mehr als eine Option richtig sein.
+\end{itemize}
+
+\group{Kein Mangel}
+\begin{itemize}
+\item Eine Reihe ist erst nach einem Klick auf die Legende zu sehen.
+\item Ein Schritt weicht von der vorgegebenen Aufgabe ab (z.\,B. Zählen nach einem Filter).
+\item Die Antwort hat viele Nachkommastellen, weil die Daten sie so enthalten.
+\end{itemize}
+
+\end{document}

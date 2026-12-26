@@ -1,0 +1,52 @@
+# The human-written questions under every condition, with all six models. The settings are explained
+# in generated_anthropic.yaml.
+#
+# The questions are open: a model gets the question alone, without options and without an answer
+# format. The reference answer never reaches a model. The answers are rated by judges
+# (evaluation/judge_open_answers.md) and not by score.py.
+
+banks:
+  human_written: items/human_written.json
+
+conditions: [lumos, vacp, image_cards, question_only]
+
+timeout_seconds: 300
+parallel_providers: 2
+
+providers:
+  ollama: {workers: 2}
+  ollama_cloud: {workers: 2}
+  anthropic: {workers: 3}
+  openai: {workers: 3}
+
+# List prices of Anthropic (22 December 2026) and OpenAI (19 December 2026).
+prices:
+  claude-haiku-5-5: {input: 0.10, output: 0.50}
+  claude-sonnet-5-6: {input: 2.00, output: 10.00}
+  claude-opus-5-6: {input: 4.00, output: 20.00}
+  gpt-6-luna: {input: 0.10, output: 0.50}
+
+models:
+  - provider: ollama
+    model: "qwen4:35b-a3b-nvfp4"
+    reasoning: low
+    temperature: 0
+    max_output_tokens: 20000    # only stops a looping answer
+  - provider: ollama
+    model: "gemma4:31b-cloud"   # runs on Ollama's cloud at full precision
+    reasoning: true             # Ollama's think switch
+    lane: ollama_cloud
+    temperature: 0
+    max_output_tokens: 20000    # only stops a looping answer
+  - provider: anthropic
+    model: claude-haiku-5-5
+    reasoning: medium
+  - provider: anthropic
+    model: claude-sonnet-5-6
+    reasoning: medium
+  - provider: anthropic
+    model: claude-opus-5-6
+    reasoning: medium
+  - provider: openai
+    model: gpt-6-luna
+    reasoning: medium

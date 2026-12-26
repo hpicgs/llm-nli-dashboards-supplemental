@@ -1,0 +1,11 @@
+# The first model is selected on a fresh page. Names are passed to the provider unchanged.
+models:
+  - provider: ollama
+    model: qwen4:35b-a3b-nvfp4
+# Optional hosted models require the corresponding server environment variable.
+#  - provider: openai
+#    model: gpt-6-luna
+#    reasoning: medium
+#  - provider: anthropic
+#    model: claude-haiku-5-5
+#    reasoning: medium

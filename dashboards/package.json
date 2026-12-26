@@ -1,0 +1,23 @@
+{
+  "name": "dashboard-replica",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "React + d3 replica of the ten dashboards of dashboard-konjunktur.de, rendered from the snapshot in data/snapshot",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "d3": "^7.9.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright": "^1.49.1",
+    "vite": "^5.4.11"
+  }
+}

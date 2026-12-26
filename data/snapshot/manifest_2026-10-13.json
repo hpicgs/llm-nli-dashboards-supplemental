@@ -1,0 +1,476 @@
+{
+ "snapshotDate": "2026-10-13",
+ "sites": {
+  "konjunktur": {
+   "source": "https://www.dashboard-konjunktur.de/konjunktur",
+   "fetchedAt": "2026-10-13T14:43:07.514Z"
+  }
+ },
+ "files": [
+  {
+   "path": "konjunktur/csv/0b1035ac-b40e-45c9-83e0-bb83b22982ea.csv",
+   "bytes": 10439,
+   "sha256": "b7745cc636de372c196626c73688182ca095716b3d8621caa878abf746424e24"
+  },
+  {
+   "path": "konjunktur/csv/0c33c020-4664-4fdf-aa1a-b9f1c242028b.csv",
+   "bytes": 6656,
+   "sha256": "14213c24e603e1383e44dcdb23d2c3790f1eafe8303f50fc77374c66700b2e6f"
+  },
+  {
+   "path": "konjunktur/csv/0c5e1ced-3952-4a3c-9a7e-f3a87e1d9975.csv",
+   "bytes": 1440,
+   "sha256": "cec143c70246ccc611855ac2049b6e534cea1750c95dc0284330bad536be731f"
+  },
+  {
+   "path": "konjunktur/csv/100c216e-5538-4312-a621-120fd51c88b5.csv",
+   "bytes": 2078,
+   "sha256": "32027331aa91a5e50cf1812ae505f1318a06dbce4220b7096d924c222e272b44"
+  },
+  {
+   "path": "konjunktur/csv/111b0169-cb2b-49f6-b1bb-01f89a263fd3.csv",
+   "bytes": 2231,
+   "sha256": "fd0e61656e9720e53bdf6ed134b539b0c98c360145a7a6bd502f12110f74e01a"
+  },
+  {
+   "path": "konjunktur/csv/14dd5660-09e0-4da0-b13b-6931b2236117.csv",
+   "bytes": 151969,
+   "sha256": "d6ad7ecb9941506e26ca1f1abf194fdcea33313ebccf56a645181755c9650c48"
+  },
+  {
+   "path": "konjunktur/csv/1e94a17e-9b51-483b-88ca-2332fce01e7c.csv",
+   "bytes": 108642,
+   "sha256": "0a2ff00dfeab856f53bd6d69bdf1c94072dec502140c12d912c58abc60244d6a"
+  },
+  {
+   "path": "konjunktur/csv/23becc52-ef3d-4640-bca5-c5a55d7441b8.csv",
+   "bytes": 2993,
+   "sha256": "3dbd83ecce83cc52dd1dcc092cf5d1d400e878b661a095e6877e27a17dd11177"
+  },
+  {
+   "path": "konjunktur/csv/257ba57a-f941-4129-83cc-066202338645.csv",
+   "bytes": 243,
+   "sha256": "567e4b184125540591acfa9e5e249bead5e7859de76320fb4741680d3c10b3ab"
+  },
+  {
+   "path": "konjunktur/csv/26f2b983-7aca-4952-af85-2b24986c609b.csv",
+   "bytes": 11252,
+   "sha256": "863a73400bb32554f1d2b823b86c78ffe5ea7a7abd663c1166cf50a8c0e56e7b"
+  },
+  {
+   "path": "konjunktur/csv/277c4afc-0b14-41ee-a1de-42e67208dcc8.csv",
+   "bytes": 1850,
+   "sha256": "51cf30046cb2ed7a302e9fcae4581ef36295bd5975ce40c670b5358abe804d2a"
+  },
+  {
+   "path": "konjunktur/csv/2b446741-b38f-47e8-a43c-d4c3c4adb37c.csv",
+   "bytes": 2546,
+   "sha256": "b258d02813ae1a86870086f00189e1b8bb00ed746a6832f519fa0065d90c77bd"
+  },
+  {
+   "path": "konjunktur/csv/2b87c03b-dabd-4aa4-b6f3-8d15cf06d35a.csv",
+   "bytes": 55272,
+   "sha256": "938c5f504be8e4a2161399e7a796c3362c02a0b99bfe978c4d9063088e847988"
+  },
+  {
+   "path": "konjunktur/csv/2d913df4-456d-4aad-8bdd-79c4d56a8984.csv",
+   "bytes": 2746,
+   "sha256": "1da0a5d4e961aa5a62780fcfcd98ab2281c6d76fa802f39d1d8a62ce1f9234c1"
+  },
+  {
+   "path": "konjunktur/csv/2f9b4fa8-6602-425f-952e-2492a1282a9b.csv",
+   "bytes": 2614,
+   "sha256": "0f75e50bef645fc356fe9abdadef9291ab1f1f4e6125eb5a3135f1b253302a8c"
+  },
+  {
+   "path": "konjunktur/csv/329d3041-fe07-4828-b5ce-ce2cf264f15f.csv",
+   "bytes": 6466,
+   "sha256": "7aec69b15ce87092adff4b93b4e8163ec8befe9d18be9b37fcfcb82854c554dc"
+  },
+  {
+   "path": "konjunktur/csv/39b2a7e1-ba25-4a63-bbc6-622428d443b0.csv",
+   "bytes": 3926,
+   "sha256": "8e667fcdffd7f4dac8044d79172c8ef27d9e3d393ecb892f9f0a86272d4b6abe"
+  },
+  {
+   "path": "konjunktur/csv/4ac8d654-c3fc-4a17-a79a-32afde359c58.csv",
+   "bytes": 3401,
+   "sha256": "0487d9f112e561fbcde05da501c4dcd1f9a6659dee8d7ad96d60dffd3e597a32"
+  },
+  {
+   "path": "konjunktur/csv/4d50d3f0-082e-42ae-859b-34a5105ca495.csv",
+   "bytes": 5396,
+   "sha256": "9b367a0219a83a93d48d82611291a7619441a1513e5ca43dd8f43eb29613e7aa"
+  },
+  {
+   "path": "konjunktur/csv/4dd74d98-68be-4992-affa-a4f3b3a2a348.csv",
+   "bytes": 2700,
+   "sha256": "d8a97490dfa8b94ae92c1cf361410ed804f2762b9c47d2ca9172d516151e8245"
+  },
+  {
+   "path": "konjunktur/csv/53586a2f-cf7f-42c3-afd0-2578d61883bb.csv",
+   "bytes": 51714,
+   "sha256": "120829e1ee2586a826736349c4e847dc0fadc815da604bd3603a2c23138083bd"
+  },
+  {
+   "path": "konjunktur/csv/538dd0ac-be83-4e9a-9dd5-798c2528914f.csv",
+   "bytes": 6995,
+   "sha256": "888016e54313529d6b84c6bd7bac1fcedd1666e2e0e9ddd1a5a53c033b97a2ff"
+  },
+  {
+   "path": "konjunktur/csv/64646458-be1d-4e84-af1c-0df2f8e0e9ec.csv",
+   "bytes": 7229,
+   "sha256": "51ab9afd11911ba66fe227849a84efce4424482edcb0e0b56228601898256802"
+  },
+  {
+   "path": "konjunktur/csv/64821649-2909-49b3-a603-aba63315c1d9.csv",
+   "bytes": 2574,
+   "sha256": "f933c0a5a7f642cdf775e1d3a2fb8df9d95e44ad1183bcb7209406d58f95c073"
+  },
+  {
+   "path": "konjunktur/csv/648a39d5-1178-4d56-8bd3-b79311e7caaf.csv",
+   "bytes": 7593,
+   "sha256": "36aa1639fe4d9fdd369948a39a2c2f6fa7110fd70e95b189d86d499636d06a0a"
+  },
+  {
+   "path": "konjunktur/csv/67540e87-5eb4-4ecb-944b-e5b97daec7be.csv",
+   "bytes": 4059,
+   "sha256": "d8742eb262a817351625d163ad39ef05f85c31fd7bd9d12c393e87c73baee846"
+  },
+  {
+   "path": "konjunktur/csv/6a57bdf2-b89b-457e-889d-e9787880fe7e.csv",
+   "bytes": 7646,
+   "sha256": "7f86d051599229a1cebbcc8707aa39b50b3a14c959a5b71f20c739841fe5c8e7"
+  },
+  {
+   "path": "konjunktur/csv/6d3b6243-eea0-42ce-94cc-87aa43b99cfb.csv",
+   "bytes": 4144,
+   "sha256": "9d8133296fbd717ff5c7d0dd0272093ca41baaa0a9b805989314d62c08f10ff7"
+  },
+  {
+   "path": "konjunktur/csv/6dc5afe9-d771-4b85-bc18-bdef936ca2c8.csv",
+   "bytes": 60302,
+   "sha256": "8de89189165cbeac4b4fc198c3825ee7b0ae8eda5c63d5bc23cf32888ca9c1ea"
+  },
+  {
+   "path": "konjunktur/csv/6eff3190-98ba-478b-8363-c2a41386726b.csv",
+   "bytes": 6855,
+   "sha256": "c5590d5f15843b72624674ffa188b9e6c2aa245219f7e2473b7291ca24b734a2"
+  },
+  {
+   "path": "konjunktur/csv/6fe21e9e-2d03-4c88-b021-fa27d7500ddd.csv",
+   "bytes": 11611,
+   "sha256": "193f08e41c8f35342f793f2a6d7a4690d0449505e801baff3495c10aa9b34b18"
+  },
+  {
+   "path": "konjunktur/csv/70e2c98a-b961-4383-aff6-aba1c657d8b3.csv",
+   "bytes": 8803,
+   "sha256": "1d0d8d48a2a3003b59303696b7e38063c53a05fd9085969ffa7ba1f1afd5980c"
+  },
+  {
+   "path": "konjunktur/csv/74c6751a-6715-41b9-965e-e3cad02c107e.csv",
+   "bytes": 1778,
+   "sha256": "68c2e73b29d788858151c9f2ff37649dd379b813086d747f2050b64289ce3688"
+  },
+  {
+   "path": "konjunktur/csv/75b86d65-e789-484e-a3ad-a6d98d36f151.csv",
+   "bytes": 28460,
+   "sha256": "c6117f45b19af180a88c2fb89baa9dc6621000dbc2c4ffa60dfe98aaab8cc4cb"
+  },
+  {
+   "path": "konjunktur/csv/7730b55d-9fd6-425b-8a1d-9e92e461d273.csv",
+   "bytes": 2329,
+   "sha256": "e45e99e4d42355606899e228b952dc727896a03d89920f89ee2616ee20c03588"
+  },
+  {
+   "path": "konjunktur/csv/7902a06e-a34e-405c-9bd3-7f6a0006fa2c.csv",
+   "bytes": 6752,
+   "sha256": "2fe98762809a5c06af562e76445826d49fa2cdaed99463bc8389426efba61b5d"
+  },
+  {
+   "path": "konjunktur/csv/7d7b7bbb-043b-4697-9a98-5d9e28ef5bb4.csv",
+   "bytes": 7939,
+   "sha256": "ed2e65911c14ca301fb25618d8508301f00361bb076d096a18f74e68beb62152"
+  },
+  {
+   "path": "konjunktur/csv/7ec384cf-2757-46b7-aa99-187b305b546c.csv",
+   "bytes": 4488,
+   "sha256": "57c430505ad1accea19af6e5b15e3190be6fd2f800f5c8df66e30b60bd677d57"
+  },
+  {
+   "path": "konjunktur/csv/8003c9b6-1289-4519-b4e3-3acf9e88df37.csv",
+   "bytes": 6613,
+   "sha256": "aa648e05cc33c94aa29a0021ab5bef1b03de7b9ef3657ea128f20870bdbcfe0f"
+  },
+  {
+   "path": "konjunktur/csv/80845dfc-3e75-493f-b904-8424a8fbb331.csv",
+   "bytes": 3964,
+   "sha256": "52793509793d48d51c39ed9a48291b639cc2c8e14b4cc008b13645c17b4c336a"
+  },
+  {
+   "path": "konjunktur/csv/8490684e-ee84-4511-a84b-74cc8dd440b4.csv",
+   "bytes": 9866,
+   "sha256": "9973dac2d8657151dd328535a38e13e66c3f400e74f2d7ad99f9e6ac7430e916"
+  },
+  {
+   "path": "konjunktur/csv/868441d7-cbbd-42c3-86cb-3ca038009ba1.csv",
+   "bytes": 377598,
+   "sha256": "5b29dcda9ff8fa7d7a825aed846a7b92510eb91a59316dbdc3283d1cfe5ab078"
+  },
+  {
+   "path": "konjunktur/csv/8a47a6ab-1693-4607-8a92-1be83f13f32f.csv",
+   "bytes": 10190,
+   "sha256": "866c44ea3165cc6190ee98b70dbfb3639458556897fcd2064a3031ed9ab97b78"
+  },
+  {
+   "path": "konjunktur/csv/8a9430f7-4230-47b7-9c3b-b367d73f93d1.csv",
+   "bytes": 36303,
+   "sha256": "da0fa5266586de3a205830c03cbf293b2adb1daa2856e061aa380bddc726863e"
+  },
+  {
+   "path": "konjunktur/csv/8e93894b-4503-450a-9e9b-3d840f3a7ff0.csv",
+   "bytes": 6092,
+   "sha256": "1a9344f2aad4204f48fd3b5cdcff493dd08dff4814b75016ae950ff007a374f6"
+  },
+  {
+   "path": "konjunktur/csv/8fa9de81-d04d-4eaa-b518-a32e7eacc8de.csv",
+   "bytes": 8061,
+   "sha256": "b477111b88e9e7c1d3463c67a441af24211c49020490f6c772887af73132356e"
+  },
+  {
+   "path": "konjunktur/csv/93bb6d5f-8af2-45b1-aea5-6a6617176d1b.csv",
+   "bytes": 2332,
+   "sha256": "1767fb3dfcb7db30c9eefd289ec5ef0fa031006d8810eb99daaae5104589a28d"
+  },
+  {
+   "path": "konjunktur/csv/9405967a-5789-42a6-aa51-e41d5cacbb21.csv",
+   "bytes": 1864,
+   "sha256": "53b8a719d1db0ab505334ea7ffe05f0d215ca9bcfc3a07dafd39825e93806130"
+  },
+  {
+   "path": "konjunktur/csv/94e7942d-1730-4b53-adb3-bc2226f67918.csv",
+   "bytes": 2427,
+   "sha256": "59847efa8a4320e6c20eb9102724ddae5c30bfc1fa041179a635a0cf111e628a"
+  },
+  {
+   "path": "konjunktur/csv/94f7b65f-53a0-49af-bc57-c357f8cf7283.csv",
+   "bytes": 1871,
+   "sha256": "c29a1f8d445d503fadcf9bc4469f2c06adcd22bb0e3111987f452bbdfcb1af12"
+  },
+  {
+   "path": "konjunktur/csv/98b691ad-146d-44b2-9072-12ce78e1f3db.csv",
+   "bytes": 3713,
+   "sha256": "112e91d1aeaca1fb88b3ab5c5b373c95093ca1418ea3a68b763db3d7a8c78ecc"
+  },
+  {
+   "path": "konjunktur/csv/9bf483d5-8f53-402b-9f52-edf87f39263e.csv",
+   "bytes": 9330,
+   "sha256": "6d4ef7eb78c428009ee20fd24f125465bede6bcce39d1594e804d336e1363a1a"
+  },
+  {
+   "path": "konjunktur/csv/9e1ddca3-0352-4e41-b8e0-79f0469a542c.csv",
+   "bytes": 2371,
+   "sha256": "84e2330e5c71c42755408af0d2950ca902c4f08b02d34227c85a0054d528c1a5"
+  },
+  {
+   "path": "konjunktur/csv/a1ff61a6-00ce-46c9-8285-831c5c85157a.csv",
+   "bytes": 2544,
+   "sha256": "8e71c4c765752e7d42b3a52621fe9df6f3866df9dc5c55156dae5c32feaf46b7"
+  },
+  {
+   "path": "konjunktur/csv/a2ee5098-c5f9-4b64-8e61-6a33eb81053d.csv",
+   "bytes": 3867,
+   "sha256": "3c14ac81c8463eb94895157e56c2e181f5601a25757a6b0ad1ef6d247dc313ce"
+  },
+  {
+   "path": "konjunktur/csv/a496b3dc-0c63-4d43-8a40-fcabeec2c86f.csv",
+   "bytes": 50512,
+   "sha256": "4fe2c1ca1c924f0ee0354aa5749404233e2a4f0cd970d4d0fcef7d6748bb1af8"
+  },
+  {
+   "path": "konjunktur/csv/a75ef72c-7546-4306-982e-e87954bf536c.csv",
+   "bytes": 2018,
+   "sha256": "68e256a1e391c6c2f8be74d9dbe15c6559cad06a1045293e10b71cb9d097a4ea"
+  },
+  {
+   "path": "konjunktur/csv/a818f956-0572-4dd2-ae91-65776e26879b.csv",
+   "bytes": 8064,
+   "sha256": "74562f4ed4d59cb1fe7118822a2e2d31cc68952dc3357902b3f0d2ff1a7374c5"
+  },
+  {
+   "path": "konjunktur/csv/a9650b14-d5f2-4bed-9df2-523ab4b5404c.csv",
+   "bytes": 6124,
+   "sha256": "19bc02aab99961e8326c2f581e5d84a75e2b3087ee5ce0efc30911f65e271fa6"
+  },
+  {
+   "path": "konjunktur/csv/acf2e668-c939-431b-9668-a1190d94d4e6.csv",
+   "bytes": 7842,
+   "sha256": "a4dfae83f34b74f89c17b4886c5e600904d7910acc6fb0f1b98b4559bd9bd9f6"
+  },
+  {
+   "path": "konjunktur/csv/b19380d6-a64d-42c7-9f21-28d010985fc3.csv",
+   "bytes": 3199,
+   "sha256": "581c40eab0e6cb01e2dac265f86c353e4f1d0aed01d010ecc551c43e68309d12"
+  },
+  {
+   "path": "konjunktur/csv/b1f8669b-e56d-4faf-8859-4c8bafedce8b.csv",
+   "bytes": 6538,
+   "sha256": "4908f17381aa79360e3e9ae4a4206303528f3eb8be02a57bfffb34d6cfb5fddd"
+  },
+  {
+   "path": "konjunktur/csv/b22b1890-7295-49b7-8fea-ca9cc1adb7fc.csv",
+   "bytes": 122063,
+   "sha256": "1d132dd4eb02ff41cc264a2224343bfd221cbb67dbb703f51f3de2d01baf91f7"
+  },
+  {
+   "path": "konjunktur/csv/bc09e044-0f19-4b84-86c1-63239080164d.csv",
+   "bytes": 8141,
+   "sha256": "96296ade1e3f16b60c81a3dcd2ff27baf3eb6794789fd850cf5844eb0ea70a72"
+  },
+  {
+   "path": "konjunktur/csv/c81e4693-ccc9-4146-a465-52c40ed7d6bf.csv",
+   "bytes": 14939,
+   "sha256": "01d33adffcaef1dcb98a9ce0652f9e11dc1b60da47a65bb22c6cee4069a29529"
+  },
+  {
+   "path": "konjunktur/csv/cd885fe1-f7fc-4e88-bb7c-848e781718cb.csv",
+   "bytes": 70737,
+   "sha256": "bc69966fa890aabb30abc77325ac872ac6aced26ce4320fda5628f927381ad9e"
+  },
+  {
+   "path": "konjunktur/csv/ce8bae1f-48c6-40fc-a5ba-31a1cfad915a.csv",
+   "bytes": 4273,
+   "sha256": "39d802633f5e09366829947ae14dcfe7be3162ca7dfe73ac99d98c7bb4ba101d"
+  },
+  {
+   "path": "konjunktur/csv/cf4fab75-4a09-416a-a88f-b9048830c646.csv",
+   "bytes": 5886,
+   "sha256": "86d0fb8b7d97ce40747d04d64519460a32ba6ae46b9c46cc3d49a7237e7b8924"
+  },
+  {
+   "path": "konjunktur/csv/d20d805f-ae24-4f15-876b-9c24c29a4d33.csv",
+   "bytes": 6817,
+   "sha256": "6735de1ca814c15705289762da7c17ef2afece69f75d9ac7c0be2d6f64ec3d39"
+  },
+  {
+   "path": "konjunktur/csv/d444102c-8e15-4eb8-9390-6bb157c53cbb.csv",
+   "bytes": 36448,
+   "sha256": "c1ad46559c5a66452a8566e1db0f600e39254641cf7f084e8e6bb4161045185c"
+  },
+  {
+   "path": "konjunktur/csv/d5c23b44-bf4e-4b2c-8128-8088709eff4c.csv",
+   "bytes": 6733,
+   "sha256": "c5525580031425c604515745d88e7318f2598c7b04d1a2171378813935dec668"
+  },
+  {
+   "path": "konjunktur/csv/d792c45d-fe5d-407f-811f-c641491698d6.csv",
+   "bytes": 3508,
+   "sha256": "c6e800cb09db17d078b4216b74fa9c5fcf78447c27d3acf5f564963c39dab059"
+  },
+  {
+   "path": "konjunktur/csv/d9b9fef7-8ea2-41e0-90d5-76568ebf6482.csv",
+   "bytes": 996,
+   "sha256": "08e9588ecf8162594718072f0a840429b51903e1dcc70f8a4f667e975cdfeaa7"
+  },
+  {
+   "path": "konjunktur/csv/ddcad4ab-8cff-4303-b5f2-708eac832c03.csv",
+   "bytes": 1759,
+   "sha256": "ccfce252455e401aaabb61a402ee7086e5a4205e0178cea45214735bd76f1baa"
+  },
+  {
+   "path": "konjunktur/csv/deca5865-a5b1-4124-903a-cbaf1e8b8c7d.csv",
+   "bytes": 2522,
+   "sha256": "1764d84f717feb0d40d907f10f6e0a5b1ef5d6a4c4be3bf0736415f4919763d8"
+  },
+  {
+   "path": "konjunktur/csv/e12d25ee-0ef8-4c76-b862-c81942946981.csv",
+   "bytes": 4345,
+   "sha256": "456764cef6516c923a931ffeaf50f834d17c4ab4859727f457c987b9aeabe4b3"
+  },
+  {
+   "path": "konjunktur/csv/e50ebf7a-4c5e-45fd-8749-7d2ac44ca10e.csv",
+   "bytes": 1536,
+   "sha256": "87e1896e8c0bedd1a1b256055d7abae748f0523345165ce2871d3645000f78b8"
+  },
+  {
+   "path": "konjunktur/csv/e770022f-deb5-46d2-a10e-ed761d068533.csv",
+   "bytes": 80791,
+   "sha256": "4c6f51a8320fee4b97a92e5af535e289f747dbf40acdb7f59a88095d1051972c"
+  },
+  {
+   "path": "konjunktur/csv/ec7acffd-a98c-4399-8518-3de3bf8446c6.csv",
+   "bytes": 96005,
+   "sha256": "f81c20a279df6db4b80d4965f293f9cc95d3272a5d3c3b06df0537a285c536ff"
+  },
+  {
+   "path": "konjunktur/csv/f069e30d-9277-4880-ab50-c541e4aa0423.csv",
+   "bytes": 5929,
+   "sha256": "76dda74f5557bda91f54690498221a203e23a9c42b522c9f3cba639b4b5845c4"
+  },
+  {
+   "path": "konjunktur/csv/f93255a9-3544-48e2-bcee-2ec8d5cbf764.csv",
+   "bytes": 2775,
+   "sha256": "b55099b1333b35e480ab73572ec3a21dcdfb3a420c19017af7e3d517fb81d0a3"
+  },
+  {
+   "path": "konjunktur/csv/fe11aec5-c62a-4b95-b229-6631c6c31c89.csv",
+   "bytes": 3596,
+   "sha256": "2ec654bd5d6f88929a7dbb7c97d5027ddd8537d8456805d0c198226f5f0793a4"
+  },
+  {
+   "path": "konjunktur/dashboards.json",
+   "bytes": 2584,
+   "sha256": "3a20259c069051ce98749bf1012e0bb1b7f76777902c718119942271675c691e"
+  },
+  {
+   "path": "konjunktur/dashboards/Aktuelles.json",
+   "bytes": 191744,
+   "sha256": "ef37317d5b54e6b9fec95599d22f154d85862bbbb6eba36cf512dd43cb3363ad"
+  },
+  {
+   "path": "konjunktur/dashboards/Arbeitsmarkt.json",
+   "bytes": 139947,
+   "sha256": "80d3b44e89d105f6212daf40e6e46089ca5af85735d141e4e21b462520a3d13c"
+  },
+  {
+   "path": "konjunktur/dashboards/Aussenhandel.json",
+   "bytes": 104145,
+   "sha256": "fdc1d8e91ec9e2a8494dc38c61e126309729fe9a3aa5524a958dba7854ba8808"
+  },
+  {
+   "path": "konjunktur/dashboards/Bauwirtschaft.json",
+   "bytes": 229051,
+   "sha256": "bfdc81a54a58b36c26dfcf6a161ac80c7e4262cc2c0459bd09caf6c3426adc13"
+  },
+  {
+   "path": "konjunktur/dashboards/Dienstleistungen.json",
+   "bytes": 70935,
+   "sha256": "f288bebd761a6d84c5e6b51ee019e8c8403b638f4bed01b932efa2039381b7ce"
+  },
+  {
+   "path": "konjunktur/dashboards/Energie.json",
+   "bytes": 143941,
+   "sha256": "d1a6f489b12861e12088aca7bf374a7c6ee107f934de171e36e3945ce795881b"
+  },
+  {
+   "path": "konjunktur/dashboards/Finanzen.json",
+   "bytes": 154176,
+   "sha256": "0d480b1575c59f6372c6382e83164b482c186b5accd77ff396e0b48506972d59"
+  },
+  {
+   "path": "konjunktur/dashboards/Gesamtwirtschaft.json",
+   "bytes": 199002,
+   "sha256": "760b443531ea39b1b3bd87b9da9e08940a89a8cc0fd4714cbc147edbfdcd04ff"
+  },
+  {
+   "path": "konjunktur/dashboards/Industrie.json",
+   "bytes": 165869,
+   "sha256": "16ede364eb6bae8b7f92f8e1761dd2f55b5e3caf0c00141ab0b0241b1076ba05"
+  },
+  {
+   "path": "konjunktur/dashboards/Preise.json",
+   "bytes": 238359,
+   "sha256": "b58857a0cd5952489541243f944ac75f19c9d6aaeb75076f836f2b44df30d2d4"
+  }
+ ]
+}

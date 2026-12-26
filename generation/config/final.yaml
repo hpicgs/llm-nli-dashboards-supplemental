@@ -1,0 +1,52 @@
+# The run that generated the items of the paper: 447 calls on the ten dashboards.
+#   140 Direct, 40 Parallel, 40 Comparative with one task (items_per_dashboard)
+#   125 Comparative with two tasks, 102 Sequential (allotted)
+
+run: final
+seed: 1
+prompts: prompts.yaml     # the prompts file of the run, in generation/config/
+shuffle_options: true     # the options of an item are put in a random order when it goes into the candidate bank
+
+# Dashboards of the snapshot, as <site>/<slug>.
+dashboards:
+  - konjunktur/Aktuelles
+  - konjunktur/Arbeitsmarkt
+  - konjunktur/Aussenhandel
+  - konjunktur/Bauwirtschaft
+  - konjunktur/Dienstleistungen
+  - konjunktur/Energie
+  - konjunktur/Finanzen
+  - konjunktur/Gesamtwirtschaft
+  - konjunktur/Industrie
+  - konjunktur/Preise
+
+# No chart is left out for the size of its dataset: the models read the datasets as files.
+max_dataset_characters: 1000000
+
+# Number of items per dashboard, for the composition types that are drawn dashboard by dashboard.
+items_per_dashboard:
+  direct: 14                 # one task on one chart, each of the seven tasks twice
+  parallel: 4                # a task on each chart, one result per chart
+  comparative_one_task: 4    # one task over both charts (Correlate, Filter)
+
+# The composition types with two tasks are allotted over all dashboards: every pair of tasks that
+# fits gets the same number of items, each on another dashboard where possible, and a dashboard gets items by its number of pairs of charts.
+allotted:
+  dashboards_per_task_pair:
+    comparative_operator: 5  # a task on each chart, the two results combined: 25 pairs of tasks
+    sequential: 6            # the result of the first task is an input of the second: 17 pairs of tasks
+  items_per_chart_pair: 2       # a pair of charts gets at most two items with two charts
+  unit_items_per_chart_pair: 1  # and at most one item whose tasks need one unit
+
+# Models of the composer and of the checker. The stage scripts send the requests through the API of
+# OpenAI, with the datasets as files for its code execution tool.
+composer:
+  provider: openai
+  model: gpt-6.3-astra
+  effort: high
+checker:
+  provider: openai
+  model: gpt-6.3-astra
+  effort: high
+
+workers: 4               # requests at a time

@@ -1,0 +1,1073 @@
+[
+ {
+  "id": "Aktuelles_01",
+  "dashboard": "konjunktur/Aktuelles",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Filter",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Benzinpreise im EU-Vergleich"
+  ],
+  "question_stem": "In wie vielen Ländern war der Benzinpreis am 8. Oktober 2026 höher aus 2 Euro pro Liter?",
+  "reference_answer": "5",
+  "how_reached": "Man prüft wie viele horizontale Balken die vertikale Linie mit Wert 2 schneiden."
+ },
+ {
+  "id": "Aktuelles_02",
+  "dashboard": "konjunktur/Aktuelles",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Find Extremum",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Füllstand deutscher Erdgasspeicher"
+  ],
+  "question_stem": "Was war der geringste Füllstand deutscher Erdgasspeicher von 2013 bis 2025?",
+  "reference_answer": "Circa 14,13%",
+  "how_reached": "Man hovert über den geringsten Wert und liest den Wert im Tooltip ab."
+ },
+ {
+  "id": "Aktuelles_03",
+  "dashboard": "konjunktur/Aktuelles",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Ölpreis (Sorte Brent)",
+   "Kraftstoffpreise an öffentlichen Tankstellen"
+  ],
+  "question_stem": "Der Ölpreis der Sorte Brent zeigt von Anfang 2021 bis Ende 2025 eine positive Korrelation mit dem Kraftstoffpreisen an öffentlichen Tankstellen?",
+  "reference_answer": "Ja",
+  "how_reached": "Die Linien in den entsprechenden Charts haben weitestgehend den selben Verlauf."
+ },
+ {
+  "id": "Aktuelles_04",
+  "dashboard": "konjunktur/Aktuelles",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Ölpreis (Sorte Brent)",
+   "Füllstand deutscher Erdgasspeicher"
+  ],
+  "question_stem": "Hängt der Ölpreis der Sorte Brent mit dem Füllstand der Gasspeicher zusammen betrachtet über die Jahre 2020 bis 2025?",
+  "reference_answer": "Nein",
+  "how_reached": "Der Füllstand zeigt ein anderes Muster im Verlauf"
+ },
+ {
+  "id": "Arbeitsmarkt_01",
+  "dashboard": "konjunktur/Arbeitsmarkt",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Filter",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Erwerbslosenquoten der EU-Staaten"
+  ],
+  "question_stem": "Hat Spanien stets die höchte Erwerbslosenquote in der EU von 2010 bis 2025?",
+  "reference_answer": "Nein",
+  "how_reached": "Unter den Linien, die beim Laden sichtbar sind, verläuft die Linie für Spanien (ES) stets oben. Blendet man über die Legende die übrigen EU-Staaten ein, liegt Griechenland (GR) von Juni 2012 bis Mai 2021 über Spanien."
+ },
+ {
+  "id": "Aussenhandel_01",
+  "dashboard": "konjunktur/Aussenhandel",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Find Extremum",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "ifo Exporterwartungen und RWI/ISL-Containerumschlag-Index"
+  ],
+  "question_stem": "In welchem Jahr erreichten die ifo Exporterwartungen ihr Maximum?",
+  "reference_answer": "2021",
+  "how_reached": "Hovert man über das Maximum sieht man, dass das Maximum 2021 erreicht wurde."
+ },
+ {
+  "id": "Aussenhandel_02",
+  "dashboard": "konjunktur/Aussenhandel",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Filter",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Außenhandel mit ausgewählten Ländern"
+  ],
+  "question_stem": "Waren die Einfuhren aus den USA jemals höher als die Ausfuhren?",
+  "reference_answer": "Nein",
+  "how_reached": "Die hellblaue Linie verläuft stets unterhalb der dunkelblauen."
+ },
+ {
+  "id": "Aussenhandel_03",
+  "dashboard": "konjunktur/Aussenhandel",
+  "composition": "comparative_operator",
+  "tasks": [
+   {
+    "task": "Filter",
+    "on": "chart 1"
+   },
+   {
+    "task": "Filter",
+    "on": "chart 2"
+   }
+  ],
+  "charts": [
+   "Außenhandel Gesamtentwicklung",
+   "Außenhandel nach VGR-Konzept"
+  ],
+  "question_stem": "Lagen von Anfang 2020 bis Ende 2024 sowohl die Exporte als auch die Waren- und Dienstleistungsexporte durchgehend über den jeweiligen Importen?",
+  "reference_answer": "Nein",
+  "how_reached": "Bei den Außenhandel nach VGR-Konzept schneiden sich die Linien"
+ },
+ {
+  "id": "Aussenhandel_04",
+  "dashboard": "konjunktur/Aussenhandel",
+  "composition": "comparative_operator",
+  "tasks": [
+   {
+    "task": "Retrieve Value",
+    "on": "chart 1"
+   },
+   {
+    "task": "Retrieve Value",
+    "on": "chart 2"
+   }
+  ],
+  "charts": [
+   "Außenhandel mit ausgewählten Ländergruppen",
+   "Außenhandel mit ausgewählten Ländern"
+  ],
+  "question_stem": "Die hellblaue Linie in den Charts Außenhandel mit ausgewählten Ländergruppen und Außenhandel mit ausgewähltern Ländern referenziert die gleiche Gruppe?",
+  "reference_answer": "Nein",
+  "how_reached": "Einmal referenziert es auf die Einfuhr EU und einmal auf Einfuhr USA"
+ },
+ {
+  "id": "Dienstleistungen_01",
+  "dashboard": "konjunktur/Dienstleistungen",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Flugverkehr in Deutschland"
+  ],
+  "question_stem": "Schwankt die Anzahl der Passagiere im Flugverkehr saisonal?",
+  "reference_answer": "Ja",
+  "how_reached": "Es zeigt sich eine periodische Schwankung."
+ },
+ {
+  "id": "Dienstleistungen_02",
+  "dashboard": "konjunktur/Dienstleistungen",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Find Extremum",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Umsatz im Gastgewerbe"
+  ],
+  "question_stem": "Erreichte der Umsatz im Gastgewerbe vor Corona seinen Tiefpunkt?",
+  "reference_answer": "Nein",
+  "how_reached": "Der Tiefpunkt wurde etwa 2020 erreicht, was man im Tooltip durch Hovern sieht."
+ },
+ {
+  "id": "Dienstleistungen_03",
+  "dashboard": "konjunktur/Dienstleistungen",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Umsatz im Gastgewerbe",
+   "Flugverkehr in Deutschland"
+  ],
+  "question_stem": "Korrelieren die Passagiere im Flugverkehr mit den Umsätzen im Gastgewerbe in den Jahren 2020 bis 2025?",
+  "reference_answer": "Nein",
+  "how_reached": "Die Umsätze im Gastgewerbe zeigen nicht das selbe Muster wie die Anzahl der Passagiere."
+ },
+ {
+  "id": "Energie_01",
+  "dashboard": "konjunktur/Energie",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Filter",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Exporte und Importe von Wasserstoff"
+  ],
+  "question_stem": "Waren ab 2022 die Wasserstoffimporte stets niedriger als die Wasserstoffexporte?",
+  "reference_answer": "Nein",
+  "how_reached": "Die rote Linie liegt teils über der blauen."
+ },
+ {
+  "id": "Energie_02",
+  "dashboard": "konjunktur/Energie",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Find Extremum",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Füllstand deutscher Erdgasspeicher"
+  ],
+  "question_stem": "In welchem Jahr war der Füllstand deutscher Erdgasspeicher am geringsten?",
+  "reference_answer": "2018",
+  "how_reached": "Man erkennt dies durch Hovern über den Tiefpunkt."
+ },
+ {
+  "id": "Energie_03",
+  "dashboard": "konjunktur/Energie",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Nettostromerzeugung",
+   "Strompreis"
+  ],
+  "question_stem": "Korrelieren die gesamte Nettostromerzeugung und der Strompreis in den Jahren 2022 und 2023 positiv?",
+  "reference_answer": "Nein",
+  "how_reached": "Die beiden Charts zeigen unterschiedliche Entwicklungen"
+ },
+ {
+  "id": "Energie_04",
+  "dashboard": "konjunktur/Energie",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Verbraucherpreisentwicklung Energie",
+   "Einfuhr- und Erzeugerpreisindizes von Energie"
+  ],
+  "question_stem": "Korrelieren der Verbraucherpreis und der Erzeugerpreis von leichtem Heizöl von 2022 bis 2026?",
+  "reference_answer": "Ja",
+  "how_reached": "Die beiden dunkelblauen Linien in den beiden Diagrammen zeigen eine ähnliche Entwicklung."
+ },
+ {
+  "id": "Finanzen_01",
+  "dashboard": "konjunktur/Finanzen",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Find Extremum",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Kreditvergaben"
+  ],
+  "question_stem": "In welchem Jahr erreichte die Menge an Kreditvergaben ihren Höhepunkt?",
+  "reference_answer": "2022",
+  "how_reached": "Durch Hovering über das Maximum erkennt man, dass der Höhepunkt 2022 erreicht wurde."
+ },
+ {
+  "id": "Finanzen_02",
+  "dashboard": "konjunktur/Finanzen",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Sort",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Renditen Bundeswertpapiere"
+  ],
+  "question_stem": "Stimmt es im Fall von Bundesanleihen, dass je kürzer die Anleihenlaufzeit ist desto geringer auch die Anleihenrendite?",
+  "reference_answer": "Nein",
+  "how_reached": "Die dunkelgrüne Linie (2 Jahre Laufzeit) liegt teils überhalb der roten (10 Jahre Laufzeit)"
+ },
+ {
+  "id": "Finanzen_03",
+  "dashboard": "konjunktur/Finanzen",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Verschuldung des Bundeshaushalts und seiner Sondervermögen",
+   "Renditen Bundeswertpapiere"
+  ],
+  "question_stem": "Führt eine höhere Verschuldung des Bundes unmittelbar zu höheren Renditen bei Bundesanleihen?",
+  "reference_answer": "Nein",
+  "how_reached": "Der starke Anstieg der Verschuldung im April 2020 führt nicht unmittelbar zu höheren Anleiherenditen."
+ },
+ {
+  "id": "Finanzen_04",
+  "dashboard": "konjunktur/Finanzen",
+  "composition": "comparative_operator",
+  "tasks": [
+   {
+    "task": "Find Extremum",
+    "on": "chart 1"
+   },
+   {
+    "task": "Find Extremum",
+    "on": "chart 2"
+   }
+  ],
+  "charts": [
+   "Kreditvergaben",
+   "Renditen Bundeswertpapiere"
+  ],
+  "question_stem": "Liegt der Höhepunkt der Kreditvergabe zeitgleich mit dem Minimum der Bundesanleiherenditen?",
+  "reference_answer": "Nein",
+  "how_reached": "Durch Hovering über die Maxima in beiden Charts sieht man, dass die Zeitpunkte nicht beieinander liegen."
+ },
+ {
+  "id": "Gesamtwirtschaft_01",
+  "dashboard": "konjunktur/Gesamtwirtschaft",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Find Extremum",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "DIW Konjunkturbarometer"
+  ],
+  "question_stem": "Erreichte das DIW Konjunkturbarometer seinen Tiefpunkt im Jahr 2020?",
+  "reference_answer": "Ja",
+  "how_reached": "Durch Hovering über den Tiefpunkt sieht man im Tooltip, dass der Tiefpunkt im Jahr 2020 erreicht wurde."
+ },
+ {
+  "id": "Gesamtwirtschaft_02",
+  "dashboard": "konjunktur/Gesamtwirtschaft",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Retrieve Value",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Produktionsindex für die Gesamtwirtschaft"
+  ],
+  "question_stem": "Wann war der Produktionsindex im produzierenden Gewerbe größer: Anfang 2026 oder Anfang 2018?",
+  "reference_answer": "2018",
+  "how_reached": "Die Linie liegt 2018 höher als Anfang 2026."
+ },
+ {
+  "id": "Gesamtwirtschaft_03",
+  "dashboard": "konjunktur/Gesamtwirtschaft",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Entwicklung des Bruttoinlandsprodukts",
+   "Außenhandel nach VGR-Konzept"
+  ],
+  "question_stem": "Entwickeln sich das Bruttoinlandsprodukt und der Außenhandel gleichmäßig?",
+  "reference_answer": "Ja",
+  "how_reached": "Beide Linien zeigen eine sehr ähnliche Entwicklung"
+ },
+ {
+  "id": "Gesamtwirtschaft_04",
+  "dashboard": "konjunktur/Gesamtwirtschaft",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Entwicklung des Bruttoinlandsprodukts",
+   "ifo Geschäftsklima"
+  ],
+  "question_stem": "Fällt das Bruttoinlandsprodukt wenn der ifo Geschäftsklimaindex fällt?",
+  "reference_answer": "Nein",
+  "how_reached": "Das BIP zeigt einen positiven Trend, wohingegen der ifo Geschäftsklimaindex fällt"
+ },
+ {
+  "id": "Preise_01",
+  "dashboard": "konjunktur/Preise",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Verbraucherpreisindex für Nettokaltmiete, Wohnungsnebenkosten und Haushaltsenergie"
+  ],
+  "question_stem": "Sind die Nettokaltmieten von 2020 bis 2026 stetig gestiegen?",
+  "reference_answer": "Ja",
+  "how_reached": "Die Linie für Nettokaltmieten ist eine Gerade mit positiver Steigung"
+ },
+ {
+  "id": "Preise_02",
+  "dashboard": "konjunktur/Preise",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Preisindizes zu Bau oder Erwerb von Wohneigentum"
+  ],
+  "question_stem": "Sind die Preise für selbsgenutzte Immobilien von 2022 bis 2026 stetig gestiegen?",
+  "reference_answer": "Ja",
+  "how_reached": "Die Linie für selbstgenutztes Wohnungseigentum steigt"
+ },
+ {
+  "id": "Preise_03",
+  "dashboard": "konjunktur/Preise",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Ölpreis (Sorte Brent)",
+   "Kraftstoffpreise an öffentlichen Tankstellen"
+  ],
+  "question_stem": "Korrelieren der Ölpreis und die Kraftstoffpreise an Tankstellen positiv miteinander?",
+  "reference_answer": "Ja",
+  "how_reached": "Die beiden Linien zeigen ein ähnliches Verhalten"
+ },
+ {
+  "id": "Preise_04",
+  "dashboard": "konjunktur/Preise",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Preisindex für Eigentumswohnungen nach Kreistypen",
+   "Preisindex für Ein- und Zweifamilienhäuser nach Kreistypen"
+  ],
+  "question_stem": "Korreliert die Wertenticklung von Eigentumswohnungen mit der von Ein- bzw. Zweifamilienhäusern?",
+  "reference_answer": "Ja",
+  "how_reached": "Die Trends sind ähnlich"
+ },
+ {
+  "id": "Bauwirtschaft_01",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Retrieve Value",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Beschäftigung im Baugewerbe"
+  ],
+  "question_stem": "Wie viele Personen waren Anfang 2025 im Baugewerbe beschäftigt (Originalwerte)?",
+  "reference_answer": "Circa 2,565 Millionen",
+  "how_reached": "Man hovert über das 1. Quartal 2025 und liest den Wert der Linie Originalwerte im Tooltip ab."
+ },
+ {
+  "id": "Bauwirtschaft_02",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Retrieve Value",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Anzahl genehmigter Wohnungen im Neubau nach Gebäudeart"
+  ],
+  "question_stem": "Wie viele Wohnungen in Wohnheimen wurden Anfang 2025 genehmigt?",
+  "reference_answer": "975",
+  "how_reached": "Man hovert über Januar 2025 und liest den Wert der Linie für Wohnheime im Tooltip ab."
+ },
+ {
+  "id": "Bauwirtschaft_03",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Filter",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Umsatz im Bauhauptgewerbe - Schnellschätzung"
+  ],
+  "question_stem": "Wie oft war der Umsatz im Bauhauptgewerbe von 2023 bis 2025 höher als im Vorjahr (Chart Umsatz im Bauhauptgewerbe - Schnellschätzung, endgültiges Ergebnis)?",
+  "reference_answer": "27",
+  "how_reached": "Man zählt die Monate von 2023 bis 2025, in denen die Linie des endgültigen Ergebnisses über null liegt (2023 neun, 2024 sieben, 2025 elf). Die Linie beginnt im Februar 2023."
+ },
+ {
+  "id": "Bauwirtschaft_04",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Filter",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Preisindizes zu Bau oder Erwerb von Wohneigentum"
+  ],
+  "question_stem": "An welchen Zeitpunkten lag der Preisindex für selbst genutztes Wohneigentum über dem Häuserpreisindex?",
+  "reference_answer": "Im 1. Quartal 2024 sowie vom 4. Quartal 2025 bis zum 2. Quartal 2026",
+  "how_reached": "Man sucht die Quartale, in denen die Linie des Preisindex für selbst genutztes Wohneigentum über der Linie des Häuserpreisindex liegt, und prüft die Werte im Tooltip."
+ },
+ {
+  "id": "Bauwirtschaft_05",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Compute Derived Value",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Baupreisindizes"
+  ],
+  "question_stem": "Um wie viel Prozent ist der Baupreisindex für Wohngebäude von Anfang 2016 bis Anfang 2025 gestiegen?",
+  "reference_answer": "Circa 66,6 %",
+  "how_reached": "Man liest im Tooltip die Werte für Wohngebäude im 1. Quartal 2016 (79,6) und im 1. Quartal 2025 (132,6) ab und berechnet die prozentuale Veränderung."
+ },
+ {
+  "id": "Bauwirtschaft_06",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Compute Derived Value",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Umsatz im Ausbaugewerbe"
+  ],
+  "question_stem": "Wie hoch war der durchschnittliche nominale Umsatz im Ausbaugewerbe insgesamt im Jahr 2024?",
+  "reference_answer": "Circa 118,8",
+  "how_reached": "Man liest im Tooltip die vier Quartalswerte des Jahres 2024 der Linie Ausbaugewerbe insgesamt (nominal) ab (98,2, 115,5, 121,0 und 140,6) und bildet den Mittelwert."
+ },
+ {
+  "id": "Bauwirtschaft_07",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Find Extremum",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Beschäftigung im Baugewerbe"
+  ],
+  "question_stem": "Wann waren die meisten Personen im Baugewerbe beschäftigt (Originalwerte)?",
+  "reference_answer": "1995",
+  "how_reached": "Hovert man über das Maximum der Linie Originalwerte, sieht man, dass es im 4. Quartal 1995 erreicht wurde (3,399 Millionen)."
+ },
+ {
+  "id": "Bauwirtschaft_08",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Find Extremum",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Umsatz im Bauhauptgewerbe - Schnellschätzung"
+  ],
+  "question_stem": "Wann verzeichnete das Bauhauptgewerbe den stärksten Umsatzrückgang gegenüber dem Vorjahr (Chart Umsatz im Bauhauptgewerbe - Schnellschätzung, endgültiges Ergebnis)?",
+  "reference_answer": "Im Februar 2026",
+  "how_reached": "Hovert man über den Tiefpunkt der Linie des endgültigen Ergebnisses, sieht man im Tooltip Februar 2026 mit -10,7 %."
+ },
+ {
+  "id": "Bauwirtschaft_09",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Sort",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Anzahl genehmigter Wohnungen im Neubau nach Gebäudeart"
+  ],
+  "question_stem": "Sortiere die Anzahl der genehmigten Wohnungen nach Gebäudeart zum 1. Januar 2023.",
+  "reference_answer": "Mehrfamilienhäuser (11.500), Ein-/Zweifamilienhäuser (6.186), Wohnheime (964), Nichtwohngebäude (373)",
+  "how_reached": "Man hovert über Januar 2023 und ordnet die vier Werte im Tooltip absteigend."
+ },
+ {
+  "id": "Bauwirtschaft_10",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Sort",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Preisentwicklung für ausgewählte Baumaterialien"
+  ],
+  "question_stem": "Sortiere die Preise der Baumaterialien Anfang 2026.",
+  "reference_answer": "Zement (158,3), Baukies und natürliche Sande (144,7), Frischbeton (135,2), Rohre aus Kupfer und Kupferlegierungen (127,0), Vorratskantholz A/B (108,1), Bauholz (103,8), Bretter (97,3), Nadelholz (92,5), Dachlatten (91,4), verschweißte Gitter und Geflechte (87,3), Spanplatten und ähnliche Platten (86,8), Betonstahl in Stäben (84,3)",
+  "how_reached": "Man blendet alle zwölf Baumaterialien über die Legende ein, hovert über Januar 2026 und ordnet die Werte im Tooltip absteigend."
+ },
+ {
+  "id": "Bauwirtschaft_11",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Determine Range",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Beschäftigung im Baugewerbe"
+  ],
+  "question_stem": "Wie groß ist die Spannweite der Zahl der Beschäftigten im Baugewerbe von 1995 bis Anfang 2025 (Originalwerte)?",
+  "reference_answer": "Von circa 2,142 Millionen bis circa 3,399 Millionen, also circa 1,257 Millionen",
+  "how_reached": "Man hovert über den Tiefpunkt (1. Quartal 2006) und den Höhepunkt (4. Quartal 1995) der Linie Originalwerte und liest die Werte im Tooltip ab."
+ },
+ {
+  "id": "Bauwirtschaft_12",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Determine Range",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Umsatz im Bauhauptgewerbe - Schnellschätzung"
+  ],
+  "question_stem": "Wie groß war die Spannweite der Umsatzveränderungen gegenüber dem Vorjahr im Bauhauptgewerbe von 2023 bis 2025 (Chart Umsatz im Bauhauptgewerbe - Schnellschätzung, endgültiges Ergebnis)?",
+  "reference_answer": "Von -7,3 % bis 13,4 %, also 20,7 Prozentpunkte",
+  "how_reached": "Man hovert über den Tiefpunkt (März 2024) und den Höhepunkt (Januar 2025) der Linie des endgültigen Ergebnisses in diesem Zeitraum und liest die Werte im Tooltip ab."
+ },
+ {
+  "id": "Bauwirtschaft_13",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Neue Hypothekenverträge",
+   "Anzahl genehmigter Wohnungen im Neubau nach Gebäudeart"
+  ],
+  "question_stem": "Gibt es eine statistische Korrelation zwischen der Anzahl neuer Hypothekenverträge und der Anzahl genehmigter Ein- und Zweifamilienhäuser?",
+  "reference_answer": "Ja",
+  "how_reached": "Die Hypothekenverträge sind als Veränderung zur Vorjahreswoche dargestellt. Vergleicht man ihre Monatsmittel mit der Veränderung der Genehmigungen zum Vorjahresmonat, ist die Korrelation mittelstark positiv (r circa 0,55). Mit der absoluten Zahl der Genehmigungen gibt es keine Korrelation (r circa -0,08)."
+ },
+ {
+  "id": "Bauwirtschaft_14",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Auftragseingang im Bauhauptgewerbe",
+   "Umsatz im Bauhauptgewerbe"
+  ],
+  "question_stem": "Gibt es eine statistische Korrelation zwischen dem Auftragseingang und dem Umsatz im Bauhauptgewerbe?",
+  "reference_answer": "Ja",
+  "how_reached": "Beide Linien steigen bis etwa 2020 weitgehend gemeinsam und laufen danach auseinander. Die Korrelation der Monatswerte von 2010 bis 2026 ist mittelstark positiv (r circa 0,5)."
+ },
+ {
+  "id": "Bauwirtschaft_15",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Preisindex für Eigentumswohnungen nach Kreistypen",
+   "Preisindex für Ein- und Zweifamilienhäuser nach Kreistypen"
+  ],
+  "question_stem": "Entwickeln sich die Preisindizes für Eigentumswohnungen und für Ein- und Zweifamilienhäuser in Großstädten gleich schnell?",
+  "reference_answer": "Nein",
+  "how_reached": "Beide Linien für kreisfreie Großstädte haben einen ähnlichen Verlauf, aber die Linie der Eigentumswohnungen steigt stärker (vom 4. Quartal 2015 bis zum 2. Quartal 2026 circa 67 % gegenüber circa 37 %). In den Metropolen sind es circa 77 % gegenüber circa 61 %."
+ },
+ {
+  "id": "Bauwirtschaft_16",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Beschäftigung im Baugewerbe",
+   "Umsatz im Bauhauptgewerbe"
+  ],
+  "question_stem": "Zeigt die Zahl der Beschäftigten im Baugewerbe ein ähnliches saisonales Muster wie der Umsatz im Bauhauptgewerbe?",
+  "reference_answer": "Ja",
+  "how_reached": "Beide Linien zeigen eine periodische Schwankung mit dem Tiefpunkt im 1. Quartal und dem Höhepunkt im 4. Quartal eines Jahres (Originalwerte der Beschäftigung)."
+ },
+ {
+  "id": "Bauwirtschaft_17",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Neue Hypothekenverträge",
+   "Produktion im Baugewerbe"
+  ],
+  "question_stem": "Führt eine steigende Zahl neuer Hypothekenverträge zu einer höheren Bautätigkeit?",
+  "reference_answer": "Nein",
+  "how_reached": "Die Produktion im Baugewerbe zeigt ein anderes Muster als die Hypothekenverträge. Die Korrelation der Monatswerte ist schwach negativ (r circa -0,2), und auch mit einer Verzögerung von bis zu 18 Monaten zeigt sich kein klarer Zusammenhang."
+ },
+ {
+  "id": "Bauwirtschaft_18",
+  "dashboard": "konjunktur/Bauwirtschaft",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Beschäftigung im Baugewerbe",
+   "Produktion im Baugewerbe"
+  ],
+  "question_stem": "Reagiert die Beschäftigung im Baugewerbe unmittelbar auf Schwankungen der Produktion?",
+  "reference_answer": "Nein",
+  "how_reached": "Die Ausschläge der Produktion finden sich in der Linie der Beschäftigung nicht wieder. Die Veränderungen von Quartal zu Quartal korrelieren nur schwach (r circa 0,1 mit den Originalwerten, circa 0,3 mit den saisonbereinigten Werten)."
+ },
+ {
+  "id": "Industrie_01",
+  "dashboard": "konjunktur/Industrie",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Retrieve Value",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "HCOB Einkaufsmanagerindex"
+  ],
+  "question_stem": "Wie hoch ist der HCOB Einkaufsmanagerindex Anfang 2026?",
+  "reference_answer": "Circa 49,1 Punkte",
+  "how_reached": "Man hovert über Januar 2026 und liest den Wert im Tooltip ab."
+ },
+ {
+  "id": "Industrie_02",
+  "dashboard": "konjunktur/Industrie",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Retrieve Value",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Automobilindustrie"
+  ],
+  "question_stem": "Wie hoch war die Zahl der Neuzulassungen Anfang Januar 2022?",
+  "reference_answer": "Circa 184.000",
+  "how_reached": "Man hovert über Januar 2022 und liest den Wert der Linie für Neuzulassungen im Tooltip ab (184.112)."
+ },
+ {
+  "id": "Industrie_03",
+  "dashboard": "konjunktur/Industrie",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Filter",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Verarbeitendes Gewerbe: Schätzung des Umsatzaggregats (unbereinigt)"
+  ],
+  "question_stem": "In wie vielen Monaten des Jahres 2023 war die Schätzung des Umsatzaggregats im Verarbeitenden Gewerbe positiv?",
+  "reference_answer": "6",
+  "how_reached": "Man zählt die Monate des Jahres 2023, in denen der Balken der Schätzung über null liegt (Februar, März, Mai, Juni, September und November)."
+ },
+ {
+  "id": "Industrie_04",
+  "dashboard": "konjunktur/Industrie",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Filter",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "HCOB Einkaufsmanagerindex"
+  ],
+  "question_stem": "Wie oft lag der HCOB Einkaufsmanagerindex von 2020 bis 2025 über 70?",
+  "reference_answer": "0",
+  "how_reached": "Die Linie bleibt in diesem Zeitraum stets unter 70. Der höchste Wert sind 66,6 Punkte im März 2021."
+ },
+ {
+  "id": "Industrie_05",
+  "dashboard": "konjunktur/Industrie",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Compute Derived Value",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Auftragseingang im Verarbeitenden Gewerbe"
+  ],
+  "question_stem": "Wie hoch war der durchschnittliche Auftragseingang im Verarbeitenden Gewerbe (Insgesamt) von 2015 bis 2020?",
+  "reference_answer": "Circa 91,3",
+  "how_reached": "Man bildet den Mittelwert der Monatswerte der Linie Insgesamt von Januar 2015 bis Dezember 2020."
+ },
+ {
+  "id": "Industrie_06",
+  "dashboard": "konjunktur/Industrie",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Compute Derived Value",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Lkw-Maut-Fahrleistungsindex"
+  ],
+  "question_stem": "Wie groß ist die Differenz zwischen dem höchsten und dem niedrigsten Wert des Lkw-Maut-Fahrleistungsindex von 2010 bis 2025?",
+  "reference_answer": "Circa 27,9",
+  "how_reached": "Man hovert über den Höhepunkt (Dezember 2020, 102,2) und den Tiefpunkt (Januar 2010, 74,3) in diesem Zeitraum und bildet die Differenz."
+ },
+ {
+  "id": "Industrie_07",
+  "dashboard": "konjunktur/Industrie",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Find Extremum",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Umsatz im Verarbeitenden Gewerbe und Bergbau"
+  ],
+  "question_stem": "Was ist der niedrigste Wert des Umsatzes im Verarbeitenden Gewerbe und Bergbau mit der Nicht-Eurozone?",
+  "reference_answer": "Circa 58,0",
+  "how_reached": "Man hovert über den Tiefpunkt der Linie für die Nicht-Eurozone und liest den Wert im Tooltip ab."
+ },
+ {
+  "id": "Industrie_08",
+  "dashboard": "konjunktur/Industrie",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Find Extremum",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Umsatz im Verarbeitenden Gewerbe und Bergbau"
+  ],
+  "question_stem": "Wann wurde der niedrigste Umsatz im Verarbeitenden Gewerbe und Bergbau mit der Nicht-Eurozone verzeichnet?",
+  "reference_answer": "Im April 2009",
+  "how_reached": "Hovert man über den Tiefpunkt der Linie für die Nicht-Eurozone, sieht man im Tooltip, dass er im April 2009 erreicht wurde."
+ },
+ {
+  "id": "Industrie_09",
+  "dashboard": "konjunktur/Industrie",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Sort",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Verarbeitendes Gewerbe: Schätzung des Umsatzaggregats (unbereinigt)"
+  ],
+  "question_stem": "Sortiere die Schätzungen des Umsatzaggregats im Jahr 2023 in absteigender Reihenfolge.",
+  "reference_answer": "März (16,76 %), Mai (7,92 %), September (6,37 %), Juni (4,20 %), November (4,10 %), Februar (1,10 %), August (-0,94 %), Oktober (-4,27 %), Januar (-6,01 %), Juli (-10,78 %), Dezember (-13,56 %), April (-19,48 %)",
+  "how_reached": "Man hovert über die zwölf Balken der Schätzung im Jahr 2023 und ordnet die Werte im Tooltip absteigend."
+ },
+ {
+  "id": "Industrie_10",
+  "dashboard": "konjunktur/Industrie",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Filter",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Auftragsbestand im Verarbeitenden Gewerbe"
+  ],
+  "question_stem": "Ab welchem Zeitpunkt liegt der Auftragsbestand im Verarbeitenden Gewerbe aus dem Inland durchgehend über dem aus dem Ausland?",
+  "reference_answer": "Ab Juni 2021",
+  "how_reached": "Die Linie für das Inland liegt bis Mai 2021 zuletzt unter der Linie für das Ausland und ab Juni 2021 stets darüber."
+ },
+ {
+  "id": "Industrie_11",
+  "dashboard": "konjunktur/Industrie",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Determine Range",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Produktion in Branchen des Verarbeitenden Gewerbes"
+  ],
+  "question_stem": "In welchem Bereich schwankt der Volumenindex der Produktion in den Branchen des Verarbeitenden Gewerbes über alle Kategorien hinweg?",
+  "reference_answer": "Von circa 19,6 bis circa 151,0",
+  "how_reached": "Man hovert über den tiefsten und den höchsten Punkt aller drei Linien. Beide liegen auf der Linie für Kraftwagen und Kraftwagenteile (April 2020 und August 2017)."
+ },
+ {
+  "id": "Industrie_12",
+  "dashboard": "konjunktur/Industrie",
+  "composition": "direct",
+  "tasks": [
+   {
+    "task": "Determine Range",
+    "on": "chart 1"
+   }
+  ],
+  "charts": [
+   "Verarbeitendes Gewerbe: Schätzung des Umsatzaggregats (unbereinigt)"
+  ],
+  "question_stem": "Wie groß ist die Spannweite der Schätzung des Umsatzaggregats im Verarbeitenden Gewerbe im Jahr 2023?",
+  "reference_answer": "Von -19,48 % bis 16,76 %, also 36,24 Prozentpunkte",
+  "how_reached": "Man hovert über den niedrigsten (April 2023) und den höchsten Balken (März 2023) der Schätzung im Jahr 2023 und liest die Werte im Tooltip ab."
+ },
+ {
+  "id": "Industrie_13",
+  "dashboard": "konjunktur/Industrie",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Umsatz im Verarbeitenden Gewerbe und Bergbau",
+   "Auftragseingang im Verarbeitenden Gewerbe"
+  ],
+  "question_stem": "Gibt es für die Eurozone eine statistische Korrelation zwischen dem Umsatz im Verarbeitenden Gewerbe und Bergbau und dem Auftragseingang?",
+  "reference_answer": "Ja",
+  "how_reached": "Die Linien für die Eurozone haben in beiden Charts bis etwa 2020 weitestgehend den selben Verlauf. Die Korrelation der Monatswerte von 2008 bis 2026 ist stark positiv (r circa 0,8)."
+ },
+ {
+  "id": "Industrie_14",
+  "dashboard": "konjunktur/Industrie",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Lkw-Maut-Fahrleistungsindex",
+   "HCOB Einkaufsmanagerindex"
+  ],
+  "question_stem": "Wie korreliert der Lkw-Maut-Fahrleistungsindex mit dem HCOB Einkaufsmanagerindex über den längsten gemeinsamen Zeitraum?",
+  "reference_answer": "Positiv",
+  "how_reached": "Der gemeinsame Zeitraum reicht von Januar 2019 bis September 2026. Beide Linien brechen 2020 ein und steigen bis 2021. Die Korrelation der Monatswerte ist mittelstark positiv (r circa 0,67)."
+ },
+ {
+  "id": "Industrie_15",
+  "dashboard": "konjunktur/Industrie",
+  "composition": "comparative_one_task",
+  "tasks": [
+   {
+    "task": "Correlate",
+    "on": "both charts"
+   }
+  ],
+  "charts": [
+   "Automobilindustrie",
+   "Produktion in Branchen des Verarbeitenden Gewerbes"
+  ],
+  "question_stem": "Entwickeln sich die Produktion in der Automobilindustrie und die Produktion chemischer Erzeugnisse von 2020 bis 2026 gleichmäßig?",
+  "reference_answer": "Nein",
+  "how_reached": "Die Produktion der Automobilindustrie bricht im April 2020 ein und erholt sich wieder, während die Produktion chemischer Erzeugnisse ab 2022 deutlich sinkt. Die Monatswerte korrelieren schwach negativ (r circa -0,3)."
+ }
+]

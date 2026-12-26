@@ -1,0 +1,25 @@
+# Data of Dashboard Deutschland: fetched locally, not part of this repository
+data/snapshot/raw/
+data/snapshot/konjunktur/
+data/snapshot/screenshots/
+data/snapshot/manifest.json
+
+# Artifacts of new runs, and the clone of PolyChartQA
+generation/runs/
+evaluation/runs/
+repos/
+
+# Figures and table that analysis/results.ipynb writes
+analysis/figures/
+
+# API keys and local upload references
+.env
+generation/.*-files.sqlite3*
+
+# Dependencies and builds
+node_modules/
+dist/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

@@ -1,0 +1,363 @@
+[
+ {
+  "item": "0074",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Mean of 10.464, 11.425 and 11.232 is 11.040,3."
+ },
+ {
+  "item": "0090",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "11th calendar week 2023 (13 March): 15,9 %."
+ },
+ {
+  "item": "0096",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Air freight ascending: week 52, 2, 23, 13."
+ },
+ {
+  "item": "0118",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "From February to November 2021 both series move in the same direction every month. January against December 2020 moves in opposite directions; the stem leaves it out with 'innerhalb dieses Zeitraums'."
+ },
+ {
+  "item": "0121",
+  "checked_because": [
+   "review"
+  ],
+  "key_correct": true,
+  "verdict": "remove",
+  "note": "Key correct. Same question and key as item 0115 on the same chart; one of the two is enough."
+ },
+ {
+  "item": "0225",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Exports fall and the monthly mean oil price rises in every month."
+ },
+ {
+  "item": "0226",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Diesel peaks in February 2024, the index first falls below 82 in September: 7 months."
+ },
+ {
+  "item": "0229",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Natural gas below 185,0 only in March 2024, lowest level at Worms in November: 8 months."
+ },
+ {
+  "item": "0240",
+  "checked_because": [
+   "review"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Chart 1 is needed: had Diesel peaked in May or June 2024, the answer would be July 2024. The highest of the four option months is the key, which is a shortcut and no fault."
+ },
+ {
+  "item": "0241",
+  "checked_because": [
+   "validity_check"
+  ],
+  "key_correct": true,
+  "verdict": "relabel",
+  "note": "Key correct (5 months). One condition per chart on the same months, and the order of the two does not matter: Comparative with one task (Filter), not Sequential.",
+  "relabel_to": {
+   "composition": "comparative_one_task",
+   "tasks": [
+    {
+     "task": "Filter",
+     "on": "both charts"
+    }
+   ]
+  }
+ },
+ {
+  "item": "0245",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Lowest index in March 2022; Brent on the 21st, 28th, 14th: 116,6 / 109,5 / 106,0."
+ },
+ {
+  "item": "0247",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "12,3 (February 2024) minus 6,2 is 6,1."
+ },
+ {
+  "item": "0265",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "158,5 (April) minus the rounded mean 128,0 is 30,5."
+ },
+ {
+  "item": "0275",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "158,2 minus the mean 134,87 is 23,3."
+ },
+ {
+  "item": "0292",
+  "checked_because": [
+   "validity_check"
+  ],
+  "key_correct": true,
+  "verdict": "relabel",
+  "note": "Key correct (4 months). One condition per chart on the same months: Comparative with one task (Filter), not Sequential.",
+  "relabel_to": {
+   "composition": "comparative_one_task",
+   "tasks": [
+    {
+     "task": "Filter",
+     "on": "both charts"
+    }
+   ]
+  }
+ },
+ {
+  "item": "0293",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Only the 3rd quarter of 2022 meets both conditions: 117,6."
+ },
+ {
+  "item": "0308",
+  "checked_because": [
+   "rating",
+   "review"
+  ],
+  "key_correct": true,
+  "verdict": "remove",
+  "note": "The key follows the values as the dashboard shows them (71.927,2 minus 749,7). The generation values are megawatt-hours under a title in gigawatt-hours, so the difference to the gas imports in GWh means nothing."
+ },
+ {
+  "item": "0323",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Only 12 December 2024 is above 300 €/MWh: wind / photovoltaics = 23,4."
+ },
+ {
+  "item": "0326",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Ranks of the quarters: Q4, Q2, Q3, Q1. Debt above 30,0 at the end of Q3 and Q4: rank 3, then rank 1."
+ },
+ {
+  "item": "0327",
+  "checked_because": [
+   "review",
+   "validity_check"
+  ],
+  "key_correct": true,
+  "verdict": "remove",
+  "note": "Key correct (286,49 minus 76,02 = 210,5). A debt level at a date minus the revenue of a month."
+ },
+ {
+  "item": "0328",
+  "checked_because": [
+   "review",
+   "validity_check"
+  ],
+  "key_correct": true,
+  "verdict": "remove",
+  "note": "Key correct (1.627,50 minus 50,74 = 1.576,76). A debt level at a date minus a monthly revenue."
+ },
+ {
+  "item": "0330",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Mean 57,0 minus 33,18 is 23,8."
+ },
+ {
+  "item": "0331",
+  "checked_because": [
+   "review",
+   "validity_check"
+  ],
+  "key_correct": true,
+  "verdict": "remove",
+  "note": "Key correct (74,3 minus 2,2 = 72,1). The rise of a debt level against the rise of a quarterly revenue."
+ },
+ {
+  "item": "0332",
+  "checked_because": [
+   "review",
+   "validity_check"
+  ],
+  "key_correct": true,
+  "verdict": "remove",
+  "note": "Key correct ([9,6; 29,0]). A monthly revenue against debt levels."
+ },
+ {
+  "item": "0334",
+  "checked_because": [
+   "rating",
+   "review",
+   "validity_check"
+  ],
+  "key_correct": true,
+  "verdict": "remove",
+  "note": "Key correct (37,94 minus 25,48 = 12,46). The revenue of a month against the revenue of a quarter."
+ },
+ {
+  "item": "0340",
+  "checked_because": [
+   "review",
+   "validity_check"
+  ],
+  "key_correct": true,
+  "verdict": "remove",
+  "note": "Key correct ([0,46; 3,50]). The revenue of a month against the revenue of each quarter."
+ },
+ {
+  "item": "0342",
+  "checked_because": [
+   "rating",
+   "review",
+   "validity_check"
+  ],
+  "key_correct": true,
+  "verdict": "remove",
+  "note": "Key correct (threshold 21,8; five month ends above it). A mean quarterly revenue as threshold for debt levels."
+ },
+ {
+  "item": "0370",
+  "checked_because": [
+   "validity_check"
+  ],
+  "key_correct": true,
+  "verdict": "relabel",
+  "note": "Key correct (5 months). One condition per chart on the same months: Comparative with one task (Filter), not Sequential.",
+  "relabel_to": {
+   "composition": "comparative_one_task",
+   "tasks": [
+    {
+     "task": "Filter",
+     "on": "both charts"
+    }
+   ]
+  }
+ },
+ {
+  "item": "0378",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Peak in October 2021; week from 18 October: 0,37."
+ },
+ {
+  "item": "0387",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Mean 94,8; deviations from -1,4 to 2,3."
+ },
+ {
+  "item": "0410",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Threshold 95,4; above it in January, March, July and December 2025."
+ },
+ {
+  "item": "0414",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Mean 128,1; differences from 21,7 to 24,0."
+ },
+ {
+  "item": "0422",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "155,2 minus 115,5 is 39,7."
+ },
+ {
+  "item": "0441",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Super E5 below 1,74 on the first of June, September and October 2025; the index is 146,6 in all three."
+ },
+ {
+  "item": "0444",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Peak in the 2nd quarter of 2022; mean of 255,2, 260,4 and 287,3 is 267,6. The series is shown at page load."
+ },
+ {
+  "item": "0446",
+  "checked_because": [
+   "rating"
+  ],
+  "key_correct": true,
+  "verdict": "valid",
+  "note": "Only October 2022 is above 156,0 (157,1); Brent on 14 October: 91,8036."
+ }
+]

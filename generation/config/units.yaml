@@ -1,0 +1,491 @@
+# Unit of each chart, per dashboard.
+#
+# Stage 1 reads this table: two tasks whose results are numbers that are compared, or handed on
+# as a threshold, are drawn only on two charts with the same unit.
+#
+# The table is kept by hand. chart (the number of the chart on its dashboard), headline and title
+# are copied from the snapshot of 13 Oct 2026, and stage 1 checks chart and headline against it.
+#   title       the chart title, as shown on the dashboard
+#   axis_title  the title of the value axis, given where a chart has no title
+#   unit        plain text. Two charts have the same unit if a number means the same thing on both;
+#               stage 1 compares the texts as they are.
+#                 An index keeps only its base year: Index 2021 = 100.
+#                 A percent says what it refers to: Veränderung zum Vorjahr in Prozent, never Prozent.
+#                 Left out: the scale (Euro, not Mrd. Euro), the period (week, month, quarter) and
+#                 what is measured (no Volumenindex or Preisindex).
+#               A chart whose series have different units gives one unit per series.
+#   note        where the unit does not follow from the title alone
+#
+# The items of a dashboard that is not listed are drawn without the rule for units.
+
+konjunktur/Aktuelles:
+  - chart: 1
+    headline: Ölpreis (Sorte Brent)
+    title: in US-Dollar je Barrel, in Euro je Barrel
+    unit:
+      US-Dollar je Barrel: US-Dollar pro Barrel
+      Euro je Barrel: Euro pro Barrel
+  - chart: 2
+    headline: Kraftstoffpreise an öffentlichen Tankstellen
+    title: Tagesdurchschnittspreise in Euro pro Liter
+    unit: Euro pro Liter
+  - chart: 3
+    headline: Benzinpreise im EU-Vergleich
+    title: in Euro je Liter, inklusive Steuern und Abgaben, ausgewählte EU-Staaten am 08. Oktober 2026
+    unit: Euro pro Liter
+  - chart: 4
+    headline: Pegelstände am Rhein
+    title: in Zentimetern
+    unit: Zentimeter
+  - chart: 5
+    headline: Verbraucherpreisindex
+    title: Index 2020 = 100
+    unit: Index 2020 = 100
+  - chart: 6
+    headline: Verbraucherpreisentwicklung Energie
+    title: Index 2020 = 100
+    unit: Index 2020 = 100
+  - chart: 7
+    headline: Einfuhr- und Erzeugerpreisindizes von Energie
+    title: Index 2021 = 100
+    unit: Index 2021 = 100
+  - chart: 8
+    headline: Füllstand deutscher Erdgasspeicher
+    title: in Prozent
+    unit: Anteil an der Speicherkapazität in Prozent
+    note: "info text: share of the fill level in the storage capacity"
+  - chart: 9
+    headline: Gasimporte nach Deutschland
+    title: in Gigawattstunden (GWh)
+    unit: Wattstunden
+    note: "scale left out: GWh"
+  - chart: 10
+    headline: Entwicklung der Bruttowertschöpfung nach Wirtschaftsbereichen
+    title: Kettenindex, 2020 = 100, preis-, saison- und kalenderbereinigt
+    unit: Index 2020 = 100
+  - chart: 11
+    headline: Produktion im Verarbeitenden Gewerbe und Bergbau
+    title: Volumenindex, 2021 = 100, preis-, kalender- und saisonbereinigt
+    unit: Index 2021 = 100
+  - chart: 12
+    headline: Außenhandel Gesamtentwicklung
+    title: in Mrd. Euro, kalender- und saisonbereinigt
+    unit: Euro
+
+konjunktur/Gesamtwirtschaft:
+  - chart: 1
+    headline: Entwicklung des Bruttoinlandsprodukts
+    title: Kettenindex, 2020 = 100, preisbereinigt
+    unit: Index 2020 = 100
+  - chart: 2
+    headline: Entwicklung ausgewählter Aggregate des BIP
+    title: Kettenindex, 2020 = 100, preis-, saison- und kalenderbereinigt
+    unit: Index 2020 = 100
+  - chart: 3
+    headline: Außenhandel nach VGR-Konzept
+    title: Kettenindex, 2020 = 100, preis-, saison- und kalenderbereinigt
+    unit: Index 2020 = 100
+  - chart: 4
+    headline: Entwicklung der Bruttowertschöpfung nach Wirtschaftsbereichen
+    title: Kettenindex, 2020 = 100, preis-, saison- und kalenderbereinigt
+    unit: Index 2020 = 100
+  - chart: 5
+    headline: Produktionsindex für die Gesamtwirtschaft
+    title: Volumenindex, 2021 = 100, preis-, kalender- und saisonbereinigt
+    unit: Index 2021 = 100
+  - chart: 6
+    headline: Frühindikator zur Umsatzentwicklung der gewerblichen Wirtschaft aus Umsatzsteuervoranmeldungen
+    title: Volumenindex, 2021 = 100, preis-, kalender- und saisonbereinigt
+    unit: Index 2021 = 100
+  - chart: 7
+    headline: "EU-Konjunkturumfrage: Indikator der wirtschaftlichen Einschätzung"
+    title: Index, langfristiges Mittel=100
+    unit: Index langfristiges Mittel = 100
+    note: no base year
+  - chart: 8
+    headline: ifo Geschäftsklima
+    title: Index, 2015 = 100, saison- und arbeitstäglich bereinigt
+    unit: Index 2015 = 100
+  - chart: 9
+    headline: DIW Konjunkturbarometer
+    title: Index
+    unit: Punkte DIW Konjunkturbarometer
+    note: "no base year; info text: 100 is the neutral value"
+  - chart: 10
+    headline: ZEW Konjunkturausblick
+    title: Saldo
+    unit: Saldo positiver und negativer Antworten in Prozentpunkten
+    note: "info text: difference of the percentages of positive and negative answers"
+  - chart: 11
+    headline: Stimmungsindikatoren Konsum
+    title: Punkte GfK-Konsumklima (linke Achse), Punkte HDE-Konsumbarometer (rechte Achse)
+    unit:
+      GfK-Konsumklima: Punkte GfK-Konsumklima
+      HDE-Konsumbarometer: Punkte HDE-Konsumbarometer
+    note: two axes, two scales of their own
+  - chart: 12
+    headline: Wöchentlicher Aktivitätsindex
+    title: Index, kalender- und saisonbereinigt
+    unit: Punkte Wöchentlicher Aktivitätsindex
+    note: "no base year; info text: percent by which the activity of the last 13 weeks lies above that of the 13 weeks before"
+
+konjunktur/Preise:
+  - chart: 1
+    headline: Verbraucherpreisindex
+    title: Index 2020 = 100
+    unit: Index 2020 = 100
+  - chart: 2
+    headline: Preisindizes nach Wirtschaftsstufen
+    title: Index 2021 = 100
+    unit: Index 2021 = 100
+  - chart: 3
+    headline: Verbraucherpreisentwicklung Energie
+    title: Index 2020 = 100
+    unit: Index 2020 = 100
+  - chart: 4
+    headline: Einfuhr- und Erzeugerpreisindizes von Energie
+    title: Index 2021 = 100
+    unit: Index 2021 = 100
+  - chart: 5
+    headline: Verbraucherpreisindex für Nettokaltmiete, Wohnungsnebenkosten und Haushaltsenergie
+    title: Preisindex, 2020 = 100
+    unit: Index 2020 = 100
+  - chart: 6
+    headline: Preisindizes zu Bau oder Erwerb von Wohneigentum
+    title: Preisindex, 2025 = 100
+    unit: Index 2025 = 100
+  - chart: 7
+    headline: Preisindex für Eigentumswohnungen nach Kreistypen
+    title: Preisindex, 2025 = 100
+    unit: Index 2025 = 100
+  - chart: 8
+    headline: Preisindex für Ein- und Zweifamilienhäuser nach Kreistypen
+    title: Preisindex, 2025 = 100
+    unit: Index 2025 = 100
+  - chart: 9
+    headline: Ölpreis (Sorte Brent)
+    title: in US-Dollar je Barrel, in Euro je Barrel
+    unit:
+      US-Dollar je Barrel: US-Dollar pro Barrel
+      Euro je Barrel: Euro pro Barrel
+  - chart: 10
+    headline: Kraftstoffpreise an öffentlichen Tankstellen
+    title: Tagesdurchschnittspreise in Euro pro Liter
+    unit: Euro pro Liter
+  - chart: 11
+    headline: Preisentwicklung für ausgewählte Baumaterialien
+    title: Preisindex, 2021 = 100
+    unit: Index 2021 = 100
+  - chart: 12
+    headline: Baupreisindizes
+    title: Preisindex, 2021 = 100, Messzahlen einschließlich Umsatzsteuer
+    unit: Index 2021 = 100
+  - chart: 13
+    headline: Wechselkurs Euro/US-Dollar
+    title: in US-Dollar pro Euro
+    unit: US-Dollar pro Euro
+  - chart: 14
+    headline: Gold- und Kupferpreis
+    title: Goldpreis in US-Dollar pro Feinunze; Kupferpreis in US-Dollar pro Tonne
+    unit:
+      Gold (Spot) (linke Achse): US-Dollar pro Feinunze
+      Kupfer (3-Monatsfuture) (rechte Achse): US-Dollar pro Tonne
+  - chart: 15
+    headline: Benzinpreise im EU-Vergleich
+    title: in Euro je Liter, inklusive Steuern und Abgaben, ausgewählte EU-Staaten am 08. Oktober 2026
+    unit: Euro pro Liter
+
+konjunktur/Aussenhandel:
+  - chart: 1
+    headline: Außenhandel Gesamtentwicklung
+    title: in Mrd. Euro, kalender- und saisonbereinigt
+    unit: Euro
+  - chart: 2
+    headline: Außenhandel nach VGR-Konzept
+    title: Kettenindex, 2020 = 100, preis-, saison- und kalenderbereinigt
+    unit: Index 2020 = 100
+  - chart: 3
+    headline: Außenhandel mit ausgewählten Ländergruppen
+    title: in Mrd. Euro, kalender- und saisonbereinigt
+    unit: Euro
+  - chart: 4
+    headline: Außenhandel mit ausgewählten Ländern
+    title: in Mrd. Euro, kalender- und saisonbereinigt
+    unit: Euro
+  - chart: 5
+    headline: Baltic Dry Index (Frachtratenindex der Baltic Exchange, London)
+    title: Preisindex
+    unit: Punkte Baltic Dry Index
+    note: title says Preisindex; no base year in title or info text
+  - chart: 6
+    headline: ifo Exporterwartungen und RWI/ISL-Containerumschlag-Index
+    title: "ifo: Saldo, saisonbereinigt; RWI/ISL: Index, 2015 = 100, saison- und arbeitstäglich bereinigt"
+    unit:
+      ifo Exporterwartungen (linke Achse): Saldo positiver und negativer Antworten in Prozentpunkten
+      RWI/ISL Containerumschlag-Index (rechte Achse): Index 2015 = 100
+    note: "info text: share of firms that expect rising exports minus share that expect falling exports"
+
+konjunktur/Finanzen:
+  - chart: 1
+    headline: Kassenmäßige Steuereinnahmen aus Gemeinschaft-, Bundes- und Landessteuern
+    title: in Mrd. Euro, Ergebnisse vor der Steuerverteilung
+    unit: Euro
+  - chart: 2
+    headline: Bereinigte kassenmäßige Steuereinnahmen aus Gemeinschaft-, Bundes- und Landessteuern
+    title: Index, 2015 = 100, kalender- und saisonbereinigt, Ergebnisse vor der Steuerverteilung
+    unit: Index 2015 = 100
+  - chart: 3
+    headline: Kassenmäßige Steuereinnahmen von Bund und Ländern
+    title: in Mrd. Euro, Ergebnisse nach der Steuerverteilung
+    unit: Euro
+  - chart: 4
+    headline: Kassenmäßige Steuereinnahmen insgesamt und der Gemeinden/Gemeindeverbände
+    title: in Mrd. Euro, Ergebnisse nach der Steuerverteilung
+    unit: Euro
+  - chart: 5
+    headline: Kassenmäßige Steuereinnahmen aus Gemeindesteuern
+    title: in Mrd. Euro, Ergebnisse vor der Steuerverteilung
+    unit: Euro
+  - chart: 6
+    headline: Verschuldung des Bundeshaushalts und seiner Sondervermögen
+    title: in Mrd. Euro
+    unit: Euro
+  - chart: 7
+    headline: Verschuldung des Bundes inklusive Darlehensfinanzierung nach Restlaufzeiten
+    title: in Mrd. Euro
+    unit: Euro
+  - chart: 8
+    headline: Verschuldung der bedeutendsten Sondervermögen des Bundes
+    title: in Mrd. Euro
+    unit: Euro
+  - chart: 9
+    headline: Renditen Bundeswertpapiere
+    title: in Prozent
+    unit: Rendite in Prozent
+    note: "info text: return on the invested capital"
+  - chart: 10
+    headline: Kreditvergaben
+    title: Veränderung gegenüber der Vorjahreswoche in Prozent
+    unit: Veränderung zum Vorjahr in Prozent
+
+konjunktur/Arbeitsmarkt:
+  - chart: 1
+    headline: Arbeitslosigkeit und offene Stellen
+    title: in Mio. Personen/Stellen, saisonbereinigt
+    unit:
+      Arbeitslose: Personen
+      gemeldete offene Stellen: Stellen
+    note: "one axis with two units: the title names both, Personen and Stellen"
+  - chart: 2
+    headline: Erwerbstätigkeit
+    title: in Mio. Personen
+    unit: Personen
+  - chart: 3
+    headline: Entwicklung der Nominallöhne nach Quintilen
+    title: Veränderung zum Vorjahr in Prozent
+    unit: Veränderung zum Vorjahr in Prozent
+  - chart: 4
+    headline: Entwicklung der Nominallöhne nach Beschäftigungsart
+    title: ""
+    axis_title: Veränderung zum Vorjahr in Prozent
+    unit: Veränderung zum Vorjahr in Prozent
+  - chart: 5
+    headline: Erwerbslosenquoten der EU-Staaten
+    title: ""
+    axis_title: Anteil in %
+    unit: Anteil an der Erwerbsbevölkerung in Prozent
+    note: "info text: share of the unemployed in the labour force"
+  - chart: 6
+    headline: Stimmungsindikatoren Arbeitsmarkt
+    title: "Index, ifo: 2015 = 100, saison- und arbeitstäglich bereinigt, IAB: saisonbereinigt"
+    unit:
+      ifo Beschäftigungsbarometer: Index 2015 = 100
+      IAB-Arbeitsmarktbarometer: Punkte IAB-Arbeitsmarktbarometer
+    note: "one axis; the IAB barometer has no base year (info text: 100 is the neutral value)"
+  - chart: 7
+    headline: Entwicklung des deutschen Arbeitsmarktes anhand der LinkedIn Hiring Rate
+    title: Abweichung vom langfristigen Trend von Neueinstellungen in Prozent, kalender- und saisonbereinigt
+    unit: Abweichung vom langfristigen Trend in Prozent
+  - chart: 8
+    headline: Entwicklung des deutschen Arbeitsmarktes anhand von Stellenausschreibungen auf Indeed
+    title: Index, 01.02.2020 = 100, saisonbereinigt
+    unit: Index 01.02.2020 = 100
+    note: the base is a day, not a year
+
+konjunktur/Industrie:
+  - chart: 1
+    headline: Produktion im Verarbeitenden Gewerbe und Bergbau
+    title: Volumenindex, 2021 = 100, preis-, kalender- und saisonbereinigt
+    unit: Index 2021 = 100
+  - chart: 2
+    headline: Produktion in Branchen des Verarbeitenden Gewerbes
+    title: Volumenindex, 2021 = 100, preis-, kalender- und saisonbereinigt
+    unit: Index 2021 = 100
+  - chart: 3
+    headline: Umsatz im Verarbeitenden Gewerbe und Bergbau
+    title: Volumenindex, 2021 = 100, preis-, kalender- und saisonbereinigt
+    unit: Index 2021 = 100
+  - chart: 4
+    headline: Umsatz in Branchen des Verarbeitenden Gewerbes
+    title: Volumenindex, 2021 = 100, preis-, kalender- und saisonbereinigt
+    unit: Index 2021 = 100
+  - chart: 5
+    headline: Auftragseingang im Verarbeitenden Gewerbe
+    title: Volumenindex, 2021 = 100, preis-, kalender- und saisonbereinigt
+    unit: Index 2021 = 100
+  - chart: 6
+    headline: Auftragseingang in Branchen des Verarbeitenden Gewerbes
+    title: ""
+    unit: Index 2021 = 100
+    note: "no title and no axis title; info text: Volumenindex without a base year; the mean of the values of 2021 is 100"
+  - chart: 7
+    headline: Auftragsbestand im Verarbeitenden Gewerbe
+    title: ""
+    axis_title: Index, 2021=100, kalender- und saisonbereinigt
+    unit: Index 2021 = 100
+  - chart: 8
+    headline: "Verarbeitendes Gewerbe: Schätzung des Umsatzaggregats (unbereinigt)"
+    title: in Prozent
+    unit: Veränderung zum Vormonat in Prozent
+    note: "info text: Vormonatsveränderungsraten"
+  - chart: 9
+    headline: Lkw-Maut-Fahrleistungsindex
+    title: Index, 2021 = 100, kalender- und saisonbereinigt
+    unit: Index 2021 = 100
+  - chart: 10
+    headline: HCOB Einkaufsmanagerindex
+    title: Diffusionsindex, saisonbereinigt
+    unit: Punkte HCOB Einkaufsmanagerindex
+    note: "no base year; info text: diffusion index, 50 means no change"
+  - chart: 11
+    headline: Automobilindustrie
+    title: Produktion, Exporte und Neuzulassungen in Tsd. Personenkraftwagen
+    unit: Personenkraftwagen
+
+konjunktur/Bauwirtschaft:
+  - chart: 1
+    headline: Produktion im Baugewerbe
+    title: Volumenindex, 2021 = 100, preis-, kalender- und saisonbereinigt
+    unit: Index 2021 = 100
+  - chart: 2
+    headline: Umsatz im Ausbaugewerbe
+    title: Index, 2021 = 100, alle Betriebe (Mixmodell)
+    unit: Index 2021 = 100
+  - chart: 3
+    headline: Umsatz im Bauhauptgewerbe
+    title: Index, 2021 = 100, alle Betriebe (Mixmodell)
+    unit: Index 2021 = 100
+  - chart: 4
+    headline: Umsatz im Bauhauptgewerbe - Schnellschätzung
+    title: ""
+    axis_title: Veränderung zum Vorjahr in Prozent (%)
+    unit: Veränderung zum Vorjahr in Prozent
+  - chart: 5
+    headline: Auftragseingang im Bauhauptgewerbe
+    title: Index, 2021 = 100, preisbereinigt
+    unit: Index 2021 = 100
+  - chart: 6
+    headline: Beschäftigung im Baugewerbe
+    title: in Mio. Personen
+    unit: Personen
+  - chart: 7
+    headline: Genehmigte neu zu errichtende Wohngebäude mit ein und zwei Wohnungen nach überwiegend verwendeter Heizenergie
+    title: in Prozent
+    unit: Anteil an den Baugenehmigungen in Prozent
+    note: "info text: share of the kind of energy in the building permits"
+  - chart: 8
+    headline: Anzahl genehmigter Wohnungen im Neubau nach Gebäudeart
+    title: Wohnungen
+    unit: Wohnungen
+  - chart: 9
+    headline: Preisentwicklung für ausgewählte Baumaterialien
+    title: Preisindex, 2021 = 100
+    unit: Index 2021 = 100
+  - chart: 10
+    headline: Baupreisindizes
+    title: Preisindex, 2021 = 100, Messzahlen einschließlich Umsatzsteuer
+    unit: Index 2021 = 100
+  - chart: 11
+    headline: Preisindizes zu Bau oder Erwerb von Wohneigentum
+    title: Preisindex, 2025 = 100
+    unit: Index 2025 = 100
+  - chart: 12
+    headline: Preisindex für Eigentumswohnungen nach Kreistypen
+    title: Preisindex, 2025 = 100
+    unit: Index 2025 = 100
+  - chart: 13
+    headline: Preisindex für Ein- und Zweifamilienhäuser nach Kreistypen
+    title: Preisindex, 2025 = 100
+    unit: Index 2025 = 100
+  - chart: 14
+    headline: Neue Hypothekenverträge
+    title: Veränderungsrate gegenüber der Vorjahreswoche in Prozent
+    unit: Veränderung zum Vorjahr in Prozent
+
+konjunktur/Dienstleistungen:
+  - chart: 1
+    headline: Einzelhandelsumsatz
+    title: Messzahlen, 2021 = 100, preis-, kalender- und saisonbereinigt
+    unit: Index 2021 = 100
+  - chart: 2
+    headline: Umsatz im Gastgewerbe
+    title: Messzahlen, 2021 = 100, preis-, kalender- und saisonbereinigt
+    unit: Index 2021 = 100
+  - chart: 3
+    headline: Dienstleistungsproduktion
+    title: Index, 2015 = 100, preis-, kalender- und saisonbereinigt
+    unit: Index 2015 = 100
+  - chart: 4
+    headline: Flugverkehr in Deutschland
+    title: Flugverkehr in Mio. Passagieren (linke Achse), Luftfracht in Tsd. Tonnen (rechte Achse)
+    unit:
+      Passagiere (linke Achse): Passagiere
+      Tonnen Luftfracht (rechte Achse): Tonnen
+  - chart: 5
+    headline: Bonitätschecks von Wohnungssuchenden
+    title: Veränderung gegenüber der Vorjahreswoche in Prozent
+    unit: Veränderung zum Vorjahr in Prozent
+
+konjunktur/Energie:
+  - chart: 1
+    headline: Nettostromerzeugung
+    title: in Gigawattstunden (gleitender 7-Tage-Durchschnitt)
+    unit: Wattstunden
+    note: "scale left out: GWh"
+  - chart: 2
+    headline: Strompreis
+    title: in Euro pro Megawattstunde
+    unit: Euro pro Megawattstunde
+  - chart: 3
+    headline: Verbraucherpreisentwicklung Energie
+    title: Index 2020 = 100
+    unit: Index 2020 = 100
+  - chart: 4
+    headline: Einfuhr- und Erzeugerpreisindizes von Energie
+    title: Index 2021 = 100
+    unit: Index 2021 = 100
+  - chart: 5
+    headline: Exporte und Importe von Wasserstoff
+    title: in Kubikmetern
+    unit: Kubikmeter
+  - chart: 6
+    headline: Gasimporte nach Deutschland
+    title: in Gigawattstunden (GWh)
+    unit: Wattstunden
+    note: "scale left out: GWh"
+  - chart: 7
+    headline: Füllstand deutscher Erdgasspeicher
+    title: in Prozent
+    unit: Anteil an der Speicherkapazität in Prozent
+    note: "info text: share of the fill level in the storage capacity"
+  - chart: 8
+    headline: Ölpreis (Sorte Brent)
+    title: in US-Dollar je Barrel, in Euro je Barrel
+    unit:
+      US-Dollar je Barrel: US-Dollar pro Barrel
+      Euro je Barrel: Euro pro Barrel
+  - chart: 9
+    headline: Nettonennleistung der Anlagen zur Elektrizitätserzeugung
+    title: Installierte Nettonennleistung in GW
+    unit: Watt
+    note: "scale left out: GW"

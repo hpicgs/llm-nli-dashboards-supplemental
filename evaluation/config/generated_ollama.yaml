@@ -1,0 +1,42 @@
+# The generated items under every condition, with the models of Ollama.
+#
+#   banks           label: path of a bank, a JSON list of items with id, dashboard, question_stem,
+#                   options (none for an open question) and correct_option
+#   conditions      lumos (called Specification in the paper), vacp, image_cards (the screenshots of
+#                   all cards of the dashboard, each as a picture of its own), question_only (no
+#                   dashboard)
+#   answer_format   the line after the options of an item; open questions get none
+#   timeout_seconds limit of one session of an integration
+#   parallel_providers  how many lanes run at once; the models of a lane run one after another. A
+#                   model's lane is its "lane", or its provider if it has none
+#   providers       per lane: workers, how many sessions of one of its models run at once
+#   prices          US dollars per million tokens, for evaluation/cost.py
+#   models          provider (anthropic, openai, ollama), model, reasoning (the level in the words
+#                   of the provider), temperature and max_output_tokens (Ollama only)
+
+banks:
+  generated: items/generated.json
+
+conditions: [lumos, vacp, image_cards, question_only]
+
+answer_format: "Antworte am Ende mit dem Buchstaben der richtigen Option in der Form „Antwort: (X)“."
+
+timeout_seconds: 300
+parallel_providers: 2
+
+providers:
+  ollama: {workers: 1}
+  ollama_cloud: {workers: 2}
+
+models:
+  - provider: ollama
+    model: "qwen4:35b-a3b-nvfp4"
+    reasoning: low
+    temperature: 0
+    max_output_tokens: 20000    # only stops a looping answer
+  - provider: ollama
+    model: "gemma4:31b-cloud"   # runs on Ollama's cloud at full precision
+    reasoning: true             # Ollama's think switch
+    lane: ollama_cloud
+    temperature: 0
+    max_output_tokens: 20000    # only stops a looping answer

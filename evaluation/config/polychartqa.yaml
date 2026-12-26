@@ -1,0 +1,50 @@
+# The questions of PolyChartQA (Efat et al. 2026), its human-authored and its generated set, in the
+# image baseline. The benchmark is read from repos/PolyChartQA/ (a clone of its repository) by
+# evaluation/benchmarks/polychartqa.py. The settings are explained in generated_anthropic.yaml; the
+# bank of a benchmark takes
+#
+#   adapter         the module of evaluation/benchmarks/ that reads it
+#   set             human (519 human-authored questions) or generated (2,175)
+#   sample, seed    optional: how many items, drawn at random with this seed
+#
+# Its questions are open and are sent alone. evaluation/judge.py judges the answers.
+
+banks:
+  polychartqa_human:
+    adapter: polychartqa
+    set: human
+  polychartqa_generated:
+    adapter: polychartqa
+    set: generated
+
+conditions: [image_cards]
+
+parallel_providers: 2
+
+providers:
+  anthropic: {workers: 3}
+  ollama: {workers: 2}
+  ollama_cloud: {workers: 2}
+
+# List prices of Anthropic of 22 December 2026.
+prices:
+  claude-haiku-5-5: {input: 0.10, output: 0.50}
+  claude-opus-5-6: {input: 4.00, output: 20.00}
+
+models:
+  - provider: anthropic
+    model: claude-haiku-5-5
+    reasoning: medium
+  - provider: ollama
+    model: "qwen4:35b-a3b-nvfp4"
+    reasoning: low
+    temperature: 0
+  - provider: ollama
+    model: "gemma4:31b-cloud"   # runs on Ollama's cloud at full precision
+    reasoning: true             # Ollama's think switch
+    lane: ollama_cloud
+    temperature: 0
+    max_output_tokens: 20000    # only stops a looping answer
+  - provider: anthropic
+    model: claude-opus-5-6
+    reasoning: medium

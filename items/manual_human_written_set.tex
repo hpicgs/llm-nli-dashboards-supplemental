@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{csquotes}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.3em,topsep=0.3em}
+
+\title{Anleitung: Fragen zu den Konjunktur-Dashboards schreiben}
+\date{}
+
+\begin{document}
+
+\maketitle
+\vspace{-3em}
+
+Wir testen, wie gut KI-Systeme Fragen zu Daten-Dashboards beantworten. Dafür brauchen wir Fragen, die Menschen geschrieben haben. Diese Anleitung sagt, wie.
+
+\section*{Die Dashboards}
+
+Die zehn Seiten des Dashboards Konjunktur von Dashboard Deutschland:
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Dashboard & Link \\
+\midrule
+Aktuelles im Überblick & \href{https://www.dashboard-konjunktur.de/konjunktur}{\nolinkurl{dashboard-konjunktur.de/konjunktur}} \\
+Arbeitsmarkt & \href{https://www.dashboard-konjunktur.de/konjunktur/Arbeitsmarkt}{\nolinkurl{dashboard-konjunktur.de/konjunktur/Arbeitsmarkt}} \\
+Außenhandel & \href{https://www.dashboard-konjunktur.de/konjunktur/Aussenhandel}{\nolinkurl{dashboard-konjunktur.de/konjunktur/Aussenhandel}} \\
+Bauwirtschaft & \href{https://www.dashboard-konjunktur.de/konjunktur/Bauwirtschaft}{\nolinkurl{dashboard-konjunktur.de/konjunktur/Bauwirtschaft}} \\
+Dienstleistungen & \href{https://www.dashboard-konjunktur.de/konjunktur/Dienstleistungen}{\nolinkurl{dashboard-konjunktur.de/konjunktur/Dienstleistungen}} \\
+Energie & \href{https://www.dashboard-konjunktur.de/konjunktur/Energie}{\nolinkurl{dashboard-konjunktur.de/konjunktur/Energie}} \\
+Finanzen & \href{https://www.dashboard-konjunktur.de/konjunktur/Finanzen}{\nolinkurl{dashboard-konjunktur.de/konjunktur/Finanzen}} \\
+Gesamtwirtschaft & \href{https://www.dashboard-konjunktur.de/konjunktur/Gesamtwirtschaft}{\nolinkurl{dashboard-konjunktur.de/konjunktur/Gesamtwirtschaft}} \\
+Industrie & \href{https://www.dashboard-konjunktur.de/konjunktur/Industrie}{\nolinkurl{dashboard-konjunktur.de/konjunktur/Industrie}} \\
+Preise & \href{https://www.dashboard-konjunktur.de/konjunktur/Preise}{\nolinkurl{dashboard-konjunktur.de/konjunktur/Preise}} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Die genauen Werte sehen Sie, wenn Sie mit der Maus über ein Diagramm fahren. Ausgeblendete Reihen erscheinen nach einem Klick auf die Legende.
+
+\section*{Was für Fragen?}
+
+Fragen, die sich jemand stellt, der das Dashboard auswertet, und für die man etwas nachdenken muss. Eine Frage, für die man nur einen Wert abliest, brauchen wir kaum.
+
+\section*{Regeln}
+
+\begin{enumerate}
+  \item \textbf{Nur die Diagramme.} Die Frage lässt sich mit den Diagrammen der Seite beantworten: mit dem, was sie zeigen, und mit den Werten, die beim Überfahren mit der Maus erscheinen. Nicht verwenden: die Kennzahl-Kacheln, die Infotexte, Unterseiten und Detailansichten, Wissen von außerhalb.
+  \item \textbf{Höchstens zwei Diagramme} pro Frage, beide von derselben Seite.
+  \item \textbf{Eine richtige Antwort.} Wenn man die Frage auf mehrere Arten sinnvoll beantworten kann, sagen Sie in der Frage, welche gemeint ist (zum Beispiel welcher Zeitraum oder welche Rechnung).
+  \item \textbf{Eigene Worte.} Formulieren Sie die Frage so, wie Sie sie stellen würden. Es muss nur klar sein, welches Diagramm und welche Reihe gemeint ist. Die Antwort geben Sie in den Einheiten des Dashboards und so genau wie die Werte beim Überfahren mit der Maus, nicht genauer.
+  \item \textbf{Zeitraum nennen.} Nennen Sie möglichst einen festen Zeitraum (\enquote{im Jahr 2024}) statt \enquote{aktuell} oder \enquote{zuletzt}.
+  \item \textbf{Ohne KI.} Schreiben und beantworten Sie die Fragen selbst, ohne ChatGPT oder andere KI-Werkzeuge.
+\end{enumerate}
+
+\section*{Wie viele?}
+
+\begin{itemize}
+  \item \textbf{Pro Dashboard 2 bis 4 Fragen.}
+  \item \textbf{Etwa ein Drittel Ihrer Fragen braucht zwei Diagramme.} Wenn auf einer Seite keine zwei Diagramme sinnvoll zusammenpassen, lassen Sie das dort aus. Eine erzwungene Frage ist schlechter als keine.
+  \item \textbf{Höchstens eine reine Ablesefrage pro Dashboard.}
+\end{itemize}
+
+\section*{Was Sie pro Frage abgeben}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Feld & Inhalt \\
+\midrule
+Dashboard & Name der Seite \\
+Diagramm(e) & Überschrift des Diagramms oder der beiden Diagramme \\
+Frage & Die Frage, wie sie gestellt wird \\
+Antwort & Die richtige Antwort, kurz \\
+Weg & In ein, zwei Zeilen: welche Werte, welche Rechnung. Stichworte genügen. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{Beispiel}
+
+Die Zahlen im Beispiel sind ausgedacht.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Feld & Inhalt \\
+\midrule
+Dashboard & Industrie \\
+Diagramm(e) & Produktion im Verarbeitenden Gewerbe und Bergbau; Auftragseingang im Verarbeitenden Gewerbe \\
+Frage & In welchem Monat des Jahres 2024 lag der Auftragseingang (Insgesamt) am weitesten über der Produktion (Insgesamt)? \\
+Antwort & Juni 2024 \\
+Weg & Für jeden Monat 2024: Auftragseingang minus Produktion. Größte Differenz im Juni (8,4 Punkte). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

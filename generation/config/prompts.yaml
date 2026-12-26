@@ -1,0 +1,418 @@
+# Design space and prompts of the pipeline.
+#
+# The prompts keep VILA's sequence of messages and its output format ("part 1: ...")
+# (config_stage_2.yaml and config_stage_3.yaml in its supplemental material, https://osf.io/ysrhq/).
+# Own text, without a counterpart in VILA, which has one chart per item and no composition types,
+# and whose checker keeps an item or makes a new one:
+#   compositions                the description of each composition type
+#   two_tasks_note              how the task texts are read in an item with two tasks
+#   option_rule                 the rule for incorrect options
+#   tooltip_format, tooltip_rule, number_format    the form of values and time points in an item
+#   composer, user_text_3       properties (1), (4) and (5); the language; rules (1) to (3) on the question stem; parts 4 and 5
+#   checker, reasons            the reasons to reject an item
+#   checker, user_text_3        checks (3) to (6), what is no mistake, the three outcomes KEEP, REPAIR and REJECT, and part 0 of the output
+# Every other text is VILA's, with "charts" and "datasets" in the place of its R code and dataset.
+#
+# How a prompt is put together:
+#   A prompt holds the description of one composition type, that of its item, and of no other.
+#   The description has a part for the composer and the checker (text) and a part on the
+#   options that only the composer gets (options).
+#   A rule that the composer and the checker share is one text (option_rule, tooltip_rule,
+#   number_format, dataset_format, tooltip_format).
+#   What depends on the dashboards is set in three places: language, number_format, and the
+#   file config/units.yaml. No other text names a chart, a unit or a topic of a dashboard.
+# Words in {curly brackets} are filled in by the stage scripts.
+
+# ---------------------------------------------------------------------------------------------
+# Tasks: the seven tasks of the design space, after Amar et al..
+# Each text is the task-specific part of the composer prompt. A comment names the task of VILA
+# whose text is used; "own text" means that VILA has no counterpart. No text says how far an
+# incorrect option is from the correct answer: the rule for incorrect options is option_rule.
+# ---------------------------------------------------------------------------------------------
+tasks:
+  # VILA: retrieve value, without its steps on the distance of the incorrect options
+  Retrieve Value: |
+    The question should give the viewer a precise description of a value and ask the viewer to retrieve it.
+    Use the precise number from the dataset as the correct answer.
+
+  # own text; Amar et al.: "Given some concrete conditions on attribute values, find data cases satisfying those conditions."
+  Filter: |
+    The question should give concrete conditions on values and ask the viewer to find the data cases that satisfy them, e.g. the time points or categories with a value above a stated threshold, or how many such data cases there are. The conditions must be precise, e.g. a threshold and a period.
+    You must use the dataset to find the precise correct answer.
+
+  # VILA: estimate the difference / the ratio / the average, without its steps on the distance of the incorrect options
+  Compute Derived Value: |
+    The question should ask the viewer to compute one value from several values of the same type: the difference between two values, the ratio of one value to another value, or the average of multiple values.
+    To construct the item, you must follow this procedure in order:
+      First, use the dataset to calculate the precise correct answer.
+      Second, round the precise correct answer to one decimal place, call this number the rounded correct answer, and use this as the correct answer for the item. To round a number to one decimal place, keep the first digit after the decimal and adjust it up if the next digit is 5 or higher. For example, 15.26 rounds to 15.3.
+
+  # VILA: locate value, without its sentence on the distance of the incorrect options
+  Find Extremum: |
+    The question should ask the viewer to locate the data case with an extreme value, e.g. where the maximum or the minimum of a series occurs within a stated period. You must use the dataset to find the precise correct answer and do not round any numbers in the dataset when creating this item. The correct answer must fit the description of the value in the question.
+
+  # own text; Amar et al.: "Given a set of data cases, rank them according to some ordinal metric."
+  Sort: |
+    The question should ask the viewer to rank a small set of data cases by their values, e.g. several series at a stated time point, or several categories.
+    You must use the dataset to find the precise correct order. The options are four different orders. The values of the ranked data cases must differ clearly, so that only one order is correct.
+
+  # VILA: identify range, without its steps on the distance of the incorrect options
+  Determine Range: |
+    The question should ask the viewer to identify the range of values of the same type within a stated period or a stated set of categories.
+    Find the precise minimum value and the precise maximum value of the same type within the stated period or set of categories, and call them min_value and max_value. Use the precise [min_value, max_value] as the correct answer. Every option has the form [lower bound, upper bound].
+
+  # VILA: describe trend or correlation; the last sentence, on a coarse description, is own text
+  Correlate: |
+    The question should ask the viewer to describe patterns in the data such as trend or correlation. If there is no clear trend or correlation, then that should be the correct answer.
+    Ask for a coarse description only and not for a statistical measure: over a stated period a trend is upwards, downwards or stable, and two series move in the same direction, move in opposite directions or show no clear relationship.
+
+# ---------------------------------------------------------------------------------------------
+# Suitability of the tasks per kind of chart.
+# Stage 1 gives each chart its kind (snapshot.py, chart_kind). The tasks of an item are drawn
+# only among the tasks that suit every chart of the item. Multi-line charts are line charts.
+# A bar chart with a time axis has at least 20 time points; any other bar chart is of the kind bar.
+# ---------------------------------------------------------------------------------------------
+suitability:
+  line: [Retrieve Value, Find Extremum, Determine Range, Correlate, Compute Derived Value, Sort, Filter]
+  bar with time axis: [Retrieve Value, Find Extremum, Determine Range, Correlate, Compute Derived Value, Sort, Filter]
+  bar: [Retrieve Value, Find Extremum, Determine Range, Compute Derived Value, Sort, Filter]
+  stacked area: [Retrieve Value, Find Extremum, Determine Range, Correlate, Compute Derived Value, Sort, Filter]
+  "100% stacked bar": [Retrieve Value, Find Extremum, Compute Derived Value, Sort, Filter]
+
+# ---------------------------------------------------------------------------------------------
+# Results of the tasks. Every task returns a kind of
+# result. Where a composition type has a rule for pairs (compositions, pairs), an item takes only
+# two tasks whose results fit.
+#   results  the tasks that return each kind of result. Find Extremum returns a data case or its
+#            extreme value (a number), depending on the wording of the question.
+#   takes    the tasks that can take a result of each kind as their input
+# ---------------------------------------------------------------------------------------------
+results:
+  number: [Retrieve Value, Compute Derived Value, Determine Range, Find Extremum]
+  data case: [Filter, Sort, Find Extremum]
+  relationship: [Correlate]
+
+takes:
+  number: [Filter]
+  data case: [Retrieve Value, Find Extremum, Determine Range, Correlate, Compute Derived Value, Sort, Filter]
+  relationship: []
+
+# ---------------------------------------------------------------------------------------------
+# Units. A result of a kind named here carries the unit of
+# its chart. Two tasks that fit only through such a result (two numbers that are compared, or a
+# number that is handed on as a threshold) are drawn only on two charts with the same unit.
+# The units of the charts are in config/units.yaml.
+# ---------------------------------------------------------------------------------------------
+with_unit: [number]
+
+# ---------------------------------------------------------------------------------------------
+# Composition types.
+# Settings that stage 1 reads:
+#   charts      number of charts of an item
+#   tasks       number of tasks of an item. With two tasks, the first is applied to chart 1 and the
+#               second to chart 2; the two can be the same task.
+#               One task with two charts means a single task that is applied to both charts together.
+#   only_tasks  if given, only these tasks are drawn, and only those that suit the charts of the item
+#   pairs       rule for the two tasks of an item (results and takes above):
+#                 same result   both tasks return the same kind of result
+#                 handed on     the second task can take the result of the first
+#               The two tasks are sampled independently. With a rule, two tasks that do not
+#               fit are replaced by a pair that fits; no other draw of the run changes.
+#               Two tasks that need one unit (with_unit above) get a second chart with a unit
+#               of chart 1, or, if no chart has one, a pair of tasks that needs no unit.
+#   overlap     if true, the two charts of an item overlap in what they show: both have a time
+#               axis and cover a common period, or a name of a category or a series is on both
+#               (snapshot.py, chart_coverage). If the drawn charts do not overlap, chart 2 is
+#               replaced by a chart that overlaps with chart 1, or else chart 1 by a chart that
+#               overlaps with chart 2.
+#   not_first   tasks that are not the first task of an item. A pair that starts with one of them
+#               is replaced by a pair that fits and starts with another task.
+#               Both replacements are drawn after the rules above and change no other draw.
+# Texts that go into the prompts:
+#   text              what an item of the type is, with one example; for the composer (property 1)
+#                     and for the checker (part 4)
+#   text_for_task     added to text for an item with this task (a type whose text depends on it)
+#   options           how the options of an item of the type are built; for the composer only,
+#                     after the rule for incorrect options (option_rule)
+#   options_for_task  added to options for an item with this task
+# The examples use two charts that are on none of the dashboards, so that no example can be
+# taken over as an item. A text names another type only where an item is easily written as it.
+# ---------------------------------------------------------------------------------------------
+compositions:
+  direct:
+    charts: 1
+    tasks: 1
+    each_task_once: true     # one item per task of the design space: a chart that suits the task is drawn for it
+    text: |
+      The item is a Direct item: it applies the task to the chart, and the answer is the result of the task.
+
+  parallel:
+    charts: 2
+    tasks: 2
+    text: |
+      The item is a Parallel item: it applies the first task to chart 1 and the second task to chart 2 and asks for both results in one question stem. The two tasks are independent: neither result is needed to find the other, and the item does not compare the results. Every option names a result for chart 1 first and a result for chart 2 second.
+      Example of the form, on two invented charts, "Museum visitors" (visitors per month) and "Rainfall" (millimetres per month), with Find Extremum on each chart: "In which month of 2023 did the museum have the most visitors, and in which month was the rainfall highest?" Each option names two months, e.g. "August; November".
+    options: |
+      In this item the rule holds for the two results and not for the options. Find the correct result and one incorrect result for each chart. The four options are the four combinations of a result for chart 1 with a result for chart 2, so that exactly one option holds both correct results.
+
+  comparative_one_task:
+    charts: 2
+    tasks: 1
+    only_tasks: [Correlate, Filter]
+    overlap: true
+    text: |
+      The item is a Comparative item with one task and a single answer. The task is not applied to each chart on its own: it is applied once, to the data of both charts together, for the same period or the same categories. The item cannot be answered from one chart alone. If the two charts have different time steps (e.g. weeks and months), the question stem says how their time points are matched.
+    text_for_task:
+      Correlate: |
+        The item asks how a series of chart 1 and a series of chart 2 move in relation to each other over a stated period. Each option is one statement about the two series together (e.g. same direction, opposite directions, no clear relationship) and not one trend for each series.
+        Example of the form, on two invented charts, "Museum visitors" (visitors per month) and "Rainfall" (millimetres per month): "How did the number of museum visitors and the rainfall move in relation to each other between May and September 2023?" Each option is one relationship, e.g. "in opposite directions".
+      Filter: |
+        The item gives one condition that involves a series of chart 1 and a series of chart 2 and asks for the data cases that satisfy it. If the two series have the same unit, the condition compares them, e.g. the time points at which the one series is higher than the other. If they do not, the condition joins a threshold on each series, e.g. the time points at which the one series is above a value and the other series is below a value. Both parts of such a condition must matter: within the stated period, some data cases satisfy the first part but not the second, and some satisfy the second part but not the first.
+        Example of the form, on two invented charts, "Museum visitors" (visitors per month) and "Rainfall" (millimetres per month): "In which months of 2023 did the museum have more than 20,000 visitors while less than 40 millimetres of rain fell?" Each option is one set of months.
+    options_for_task:
+      Filter: |
+        If the condition joins a threshold on each series, one incorrect option may be the answer that one part alone gives, but not both such answers: the correct answer would then be visible as their overlap.
+
+  comparative_operator:
+    charts: 2
+    tasks: 2
+    pairs: same result
+    overlap: true
+    text: |
+      The item is a Comparative item with two tasks and a single answer. It applies the first task to chart 1 and the second task to chart 2, each on its own, for the same period or the same categories. The two results are intermediate results: the question stem does not ask for them, and no option states them. The question stem asks for one new result, which is found by comparing the two results or by calculating with them. Numbers are compared or calculated with only if they have the same unit. A new result that is a distance in time says how it is counted (e.g. how many months later one time point lies than another), so that it has one value.
+      An item that asks for both results, or whose options each hold a result for chart 1 and a result for chart 2, is a Parallel item and is wrong here. An item in which one task uses the result of the other task is a Sequential item and is wrong here as well.
+      The item cannot be answered from one chart alone. If the two charts have different time steps (e.g. weeks and months), the question stem says how their time points are matched.
+      Example of the form, on two invented charts, "Museum visitors" (visitors per month) and "Rainfall" (millimetres per month), with Find Extremum on each chart: "How many months after the month of 2023 with the highest rainfall did the museum have its most visitors of 2023?" Each option is one number of months, e.g. "3 months". No option names the two months.
+    options: |
+      Each of the four options is one possible value of the new result. Prefer a new result with at least four possible values, so that the options are four clearly different values.
+
+  sequential:
+    charts: 2
+    tasks: 2
+    pairs: handed on
+    overlap: true
+    not_first: [Sort]
+    text: |
+      The item is a Sequential item: a chain of two tasks with a single answer. The first task is applied to chart 1. Its result is not the answer: it is an input of the second task, which is applied to chart 2. The result that is handed on is a time point or a category (it says where, or over which period, chart 2 is read), a set of them, or a number (it is the threshold of a Filter on chart 2). The answer of the item is the result of the second task.
+      The question stem describes the result of the first task: it does not state it and does not ask for it, so that the item cannot be answered from chart 2 alone and has a single answer. The options do not state it either.
+      The result of the first task must matter: with another possible result of the first task, the second task gives another answer. If the second task gives the same answer whatever the first task returns (e.g. an order that is the same in every year), the item can be answered from chart 2 alone and is wrong.
+      If the two charts have different time steps (e.g. weeks and months), the question stem says how a time point of chart 1 is matched on chart 2.
+      Example of the form, on two invented charts, "Museum visitors" (visitors per month) and "Rainfall" (millimetres per month), with Find Extremum and then Retrieve Value: "How much rain fell in the month of 2023 in which the museum had the most visitors?" Each option is one amount of rain. Neither the question stem nor the options name the month.
+    options: |
+      In this item the wrong steps are in both tasks. At least one incorrect option is a result that the second task gives for another possible result of the first task. At least one incorrect option is the result of a wrong step in the second task for the correct result of the first task (e.g. another data case of the same period, or the minimum in place of the maximum). The result of the first task alone must not single out the correct answer among the options: an item whose incorrect options all belong to other results of the first task can be answered from chart 1 alone and is wrong.
+
+# Added to the tasks of an item with two tasks, because the texts above describe single-task items.
+two_tasks_note: |
+  The descriptions of the two tasks say how the correct answer of an item with a single task is found. In this item, follow them to find the correct result of each task. The question stem and the options of the item are built as its composition type requires.
+
+# The rule for incorrect options; used by the composer (third step, before the options text of
+# the composition type) and by the checker (repair). It takes the place of VILA's minimum
+# distance between the options.
+option_rule: |
+  Each incorrect option is the answer that results when exactly one step is done wrong, e.g. another time point, another series, or the minimum in place of the maximum. An incorrect option is not made from the correct answer, e.g. by adding or subtracting a distance. If the answer is one of a few possible descriptions, e.g. the direction of a trend, the options are these descriptions.
+
+# ---------------------------------------------------------------------------------------------
+# What depends on the dashboards.
+#   language       the language of the dashboards, in which the items are written
+#   number_format  how the dashboards write a number; used by the composer and the checker
+# ---------------------------------------------------------------------------------------------
+language: German
+
+number_format: |
+  Numbers are written with a decimal comma, as on the dashboard (e.g. 12,5 and not 12.5).
+
+# The composer and the checker get the dataset of each chart as a CSV file that is attached to the
+# request, with a code execution tool to read it. The prompt names the files ({datasets}).
+# Explains the format of a dataset; used by the composer and the checker.
+dataset_format: |
+  The first column of a dataset is the date or the category of a data case, and every other column is a series of the chart. Columns are separated by semicolons. An empty cell means that there is no value.
+
+# Introduces the lines that say what the tooltip of each chart shows ({tooltips}); used by the
+# composer and the checker, after the datasets. The datasets themselves hold the values and the
+# dates as the snapshot does.
+tooltip_format: |
+  On the dashboard, a viewer reads the values of a chart in its tooltip. The tooltip shows a value and a time point of the dataset in this form:
+
+# The form of values and time points in an item; used by the composer (property 5) and by the
+# checker (check 6). A value that a task calculates has the decimals that its task text gives it.
+tooltip_rule: |
+  A value in the question stem or in the options is in the scale and with the unit of its tooltip, and a time point is named as its tooltip names it. A value that the item calculates from several values has the unit of these values and the decimals that its task asks for. The correct answer is the only correct option also when every value is rounded to the decimals of its tooltip: for example, two values that the item compares or ranks still differ after rounding.
+
+# ---------------------------------------------------------------------------------------------
+# Stage 2: composer (after VILA's config_stage_2.yaml, "prompt").
+# The pictures of the charts are attached to user_text_1, the files of the datasets to user_text_2.
+# In user_text_3, {composition} is the text of the composition type of the item, and
+# {composition_options} its options text, which follows the rule for incorrect options directly
+# (the script puts a space before it; it is empty for a type without one).
+# ---------------------------------------------------------------------------------------------
+composer:
+  system_text: |
+    You write multiple-choice items on data analysis tasks for data dashboards.
+    You are provided with the following for one or two charts of a dashboard:
+      (1) a picture of each chart as it is shown on the dashboard;
+      (2) the dataset of each chart as a CSV file, which you can read with the code execution tool.
+    You should output the following five parts for each multiple-choice test item:
+      part 1: the question stem you generated associated with the charts;
+      part 2: all of the options you generated;
+      part 3: the correct answer out of the generated options;
+      part 4: the charts and series that the item uses;
+      part 5: the steps that lead to the correct answer.
+
+  user_text_1: |
+    I will first give you a picture of each chart. The charts are shown on the dashboard "{dashboard}".
+    {chart_list}
+    The pictures are attached in the order of the charts.
+
+  assistant_text_1: |
+    I have received a picture of each chart.
+    Please provide me with the dataset of each chart.
+
+  user_text_2: |
+    I will now give you the dataset of each chart as a CSV file. The files are attached, and you can read them with the code execution tool.
+    {dataset_format}
+    {datasets}
+    {tooltip_format}
+    {tooltips}
+
+  assistant_text_2: |
+    I have now received both
+      (1) a picture of each chart, and
+      (2) the dataset of each chart as a CSV file.
+    Please provide me with further instructions on how to generate the multiple-choice item based on these two inputs.
+
+  user_text_3: |
+    Write a multiple-choice item associated with the charts and their datasets. The multiple-choice item must have the following properties:
+      (1) {composition}
+      (2) {tasks}
+      (3) the item has only one correct answer.
+      (4) the correct answer follows from the datasets alone, without any knowledge from outside the dashboard.
+      (5) the question stem and the options give values and time points as the tooltips of the charts show them. {tooltip_rule} {number_format} If the text that a tooltip shows after a value is a name and not a unit of measurement (e.g. the word for an index), name the quantity in correct {language} where a sentence needs it (e.g. index points for a difference of two index values).
+    First, generate a question stem that fits the properties (1) and (2).
+    Second, generate one correct answer to the question stem. Use the provided datasets to find the correct answer.
+    Third, generate three other unambiguously incorrect options for the question stem. {option_rule}{composition_options}
+    Do not include justifications for the options in the options themselves.
+    Your response must be in this specific format. Make sure the word "part" in your output is lowercased:
+      part 1: the question stem
+      part 2: the option set that includes the correct answer and three incorrect options
+      part 3: the correct answer
+      part 4: the charts and series that the item uses
+      part 5: the steps that lead to the correct answer, in words
+    Make sure the correct answer is one of the options in part 2 of your response.
+    Write the question stem and the options in {language}, the language of the dashboard.
+    In the question stem of part 1:
+      (1) do not refer to a chart by its number or its position (e.g. "chart 1", "the first chart"). The viewer sees the whole dashboard and does not know which charts were given to you. Name the indicators and the series as they are named on the dashboard instead.
+      (2) state the period or the categories that the question refers to.
+      (3) ask about the data and not about visual properties of a chart such as colours or positions.
+      (4) the question stem should be succinct; do not use the phrases "According to the dashboard", "Based on the chart", or similar phrases.
+    In part 2, make sure there are a total of 4 options, formatted as
+      (A) option 1
+      (B) option 2
+      (C) option 3
+      (D) option 4
+    In part 3, repeat the correct option with its letter, e.g. (B) option 2
+    In part 4, write one line for each chart that the item uses, formatted as
+      chart 1: name of a series; name of another series
+
+# ---------------------------------------------------------------------------------------------
+# Stage 3: LLM check (after VILA's config_stage_3.yaml).
+# The pictures of the charts and the files of the datasets are attached to user_text_2.
+# VILA's checker keeps an item or makes a new one. This checker has three outcomes: it keeps the
+# item, repairs it without changing what the item asks for, or rejects it and writes no new item.
+# Part 4 of the item holds the text of its composition type, without the options text, and its tasks.
+#   reasons  the reasons to reject an item, inserted for {reasons} in user_text_3, each with its
+#            letter in brackets. They are meant to hold for any dashboard: they name kinds of
+#            quantities and of faults, and no chart, unit or topic of a dashboard. Keep them general.
+#            A and D follow VILA's evaluation questions Relevance and Clarity.
+#            B and C come from test runs: combinations without meaning.
+#            E belongs to check (4): an item that one chart answers.
+# In user_text_3, checks (1) and (2) are VILA's. Checks (3) to (6), the list of what is no
+# mistake, the three outcomes and part 0 of the output are own text. The checker follows the
+# rule for incorrect options when it replaces an option; it does not check the options of the
+# composer against the rule, apart from the options of a Sequential item in check (4).
+# ---------------------------------------------------------------------------------------------
+checker:
+  system_text: |
+    You check multiple-choice items on data analysis tasks for data dashboards.
+    A multiple-choice item consists of six parts:
+      part 1: the question stem
+      part 2: options
+      part 3: the correct answer
+      part 4: the composition and the tasks of the item
+      part 5: a picture of each chart of the item
+      part 6: the dataset of each chart of the item
+
+  user_text_1: |
+    I will give you a multiple-choice item which consists of six parts:
+      part 1: the question stem
+      part 2: options
+      part 3: the correct answer
+      part 4: the composition and the tasks of the item
+      part 5: a picture of each chart of the item
+      part 6: the dataset of each chart of the item
+    Here are the first three parts:
+    {item_text}
+    Here are the composition and the tasks (part 4).
+    The composition type of this item:
+    {composition}
+    The tasks of this item:
+    {tasks}
+
+  assistant_text_1: |
+    I have received
+      part 1: the question stem
+      part 2: options
+      part 3: the correct answer
+      part 4: the composition and the tasks of the item
+    Please provide me with the rest of the inputs.
+
+  user_text_2: |
+    Here is a picture of each chart. The charts are shown on the dashboard "{dashboard}".
+    {chart_list}
+    The pictures are attached in the order of the charts.
+    Here is the dataset of each chart as a CSV file. The files are attached, and you can read them with the code execution tool.
+    {dataset_format}
+    {datasets}
+    {tooltip_format}
+    {tooltips}
+
+  assistant_text_2: |
+    I have received
+      part 5: a picture of each chart of the item
+      part 6: the dataset of each chart of the item
+    I also received parts 1-4: the question stem, options, the correct answer, and the composition and the tasks.
+    Please provide me with further instructions on how to check this multiple-choice item based on these inputs.
+
+  reasons:
+    A: |
+      Composition (check 3). The item does not have the composition type of part 4, and it cannot be given this type by a repair: a correct item of this type would combine the two results in another way.
+    B: |
+      Kinds of quantities (check 5). The item compares two results, calculates with them, or uses one of them as a threshold for the other, although they are not quantities of the same kind. Two quantities are of the same kind if a number means the same thing in both. Not of the same kind are, for example: values with different units; index values with different base periods; a share and a rate of change, although both are in percent; two changes in percent that refer to different periods; a value and a difference of values; a count and a rank, or a count and a label such as the number of a month. Results that carry no unit can be related without this fault: time points, categories, sets and orders of them, and directions of a trend.
+    C: |
+      No interpretation (check 5). The result that the item asks for comes from a calculation or a scenario that says nothing about the data: for example an invented scenario that joins the two results, a sum, difference or ratio that cannot be interpreted (e.g. a difference or a product of two ratios that were calculated from different quantities, or a value that is multiplied with a ratio of another quantity to get a threshold), or an arbitrary mapping of one result onto the other.
+    D: |
+      Clarity (checks 1 and 2). The question stem can be understood in two ways that lead to different options, and it cannot be made clear without changing what the item asks for.
+    E: |
+      One chart (check 4). The item can be answered from one chart alone, and no repair makes both charts needed.
+
+  user_text_3: |
+    I want you to check whether there are any mistakes in this item. Specifically,
+      (1) check that the correct answer is indeed correct based on the question stem, the composition, the tasks, and the datasets. You must find the correct answer yourself first and then compare it to the current correct answer.
+      (2) check that the correct answer is the only one that is correct among all the options. The incorrect options must be clear and unambiguously incorrect.
+      (3) check that the item has the composition type of part 4, as it is described there. An item with two tasks whose question stem asks for an intermediate result as well as for its single answer, or whose question stem or options state an intermediate result, does not have its composition type. An item with another composition type than the one of part 4 has a mistake.
+      (4) if the item has two charts and a single answer, check that both charts are needed to answer it. In a Sequential item, work out what the second task gives for other possible results of the first task: if it always gives the answer of the item, the item can be answered from one chart alone. Also look at the options of a Sequential item: if every incorrect option belongs to another result of the first task (e.g. each option names time points of another period), the result of the first task alone singles out the correct option, and the item can be answered from chart 1 alone; this is repaired by replacing options. In a Comparative item with a condition on each chart, work out what each condition alone gives: if one of them alone gives the answer of the item, the item can be answered from one chart alone. Such an item has a mistake.
+      (5) if the item compares two results, calculates with them, or uses one of them as a threshold for the other, check that the two results are quantities of the same kind and that the result of the item says something about the data (reasons B and C below). An item that fails this check has a mistake.
+      (6) check the item against what the tooltips of the charts show. {tooltip_rule} {number_format} An item that fails this check has a mistake.
+    Do not print out the entire datasets in your response.
+    These are not mistakes: a step of the item that is not exactly the task that part 4 gives for it; an item that is difficult or needs values as precise as the tooltips show them; a question that a user of the dashboard would hardly ask.
+    Then decide between three outcomes.
+    KEEP: there is no mistake in the item. Do not change anything.
+    REPAIR: there is a mistake, and it can be corrected without changing what the item asks for. The repaired item has the same charts, the same tasks and the same way of combining the two results as the original item. In a repair you may correct the correct answer, replace options, change the wording, remove an additional question from the question stem, and change a value that the item uses (a period, a threshold, a series of the same chart). Apply the checks (1) to (6) to the repaired item as well before you answer: if it still has a mistake, correct it further, and if that is not possible without changing what the item asks for, REJECT the item. An incorrect option that you write in a repair follows this rule: {option_rule} Write the repaired item in {language}.
+    REJECT: there is a mistake, and it cannot be corrected in this way: a correct item would have to ask for something else. Do not write a new item. Reject the item only if at least one of these reasons applies:
+    {reasons}
+    If a mistake can be repaired, repair the item and do not reject it.
+    Your response must end in this specific format. Make sure the word "part" in your output is lowercased:
+        part 0: KEEP, REPAIR or REJECT. After REJECT, the letters of the reasons that apply in square brackets, for example "REJECT [B, C]". After REPAIR or REJECT, an explanation of the mistake in the original item.
+        part 1: the question stem (of the repaired item after REPAIR, otherwise of the original item)
+        part 2: options (of the repaired item after REPAIR, otherwise of the original item)
+        part 3: the correct answer (of the repaired item after REPAIR, otherwise of the original item)
+    In part 2, format the 4 options as (A), (B), (C), (D). In part 3, repeat the correct option with its letter.
